@@ -1,5 +1,6 @@
 import FloatingLines from './components/FloatingLines';
 import BlurText from './components/BlurText';
+import TextType from './components/TextType';
 import Lanyard from './components/Lanyard';
 import ShapeGrid from './components/ShapeGrid';
 import AboutSection from './sections/AboutSection';
@@ -60,62 +61,38 @@ export default function App() {
               />
             </div>
 
-            {/* Name — split into two BlurText instances to preserve dual-color styling:
-                "Hasan Shofiyyur" = white, "Rahman" = cosmic blue gradient */}
+            {/* Name — TextType types once and stops (§12.2) */}
             <div className="hero-name-row">
-              <BlurText
-                text="Hasan Shofiyyur Rahman"
-                delay={180}
-                animateBy="words"
-                direction="top"
-                stepDuration={0.5}
+              <TextType
+                text={['Hasan Shofiyyur Rahman']}
+                typingSpeed={60}
+                loop={false}
+                showCursor={true}
+                cursorCharacter="_"
+                cursorBlinkDuration={0.6}
                 className="hero-name-white"
-                animationFrom={{
-                  filter: 'blur(16px)',
-                  opacity: 0,
-                  y: -40,
-                }}
-                animationTo={[
-                  { filter: 'blur(8px)', opacity: 0.4, y: 4 },
-                  { filter: 'blur(0px)', opacity: 1, y: 0 }
-                ]}
+                as="h1"
               />
             </div>
 
-            <BlurText
-              text="IT Audit & Governance · Data Science"
-              delay={100}
-              animateBy="words"
-              direction="top"
-              stepDuration={0.4}
+            {/* Subtitle — cycles through roles (§12.2) */}
+            <TextType
+              text={['IT Audit & Governance', 'Data Science & AI', 'Research & Publications']}
+              typingSpeed={40}
+              deletingSpeed={25}
+              pauseDuration={2500}
+              loop={true}
+              showCursor={true}
+              cursorCharacter="|"
+              cursorBlinkDuration={0.5}
               className="hero-subtitle"
-              animationFrom={{
-                filter: 'blur(12px)',
-                opacity: 0,
-                y: 30,
-              }}
-              animationTo={[
-                { filter: 'blur(4px)', opacity: 0.5, y: -3 },
-                { filter: 'blur(0px)', opacity: 1, y: 0 }
-              ]}
             />
 
-            <BlurText
-              text="Information Systems student at UPN Veteran Jakarta. Bridging governance frameworks with data-driven insights to build secure, scalable digital solutions."
-              delay={50}
-              animateBy="words"
-              direction="top"
-              stepDuration={0.3}
-              className="hero-description"
-              animationFrom={{
-                filter: 'blur(10px)',
-                opacity: 0,
-                y: 20,
-              }}
-              animationTo={[
-                { filter: 'blur(0px)', opacity: 1, y: 0 }
-              ]}
-            />
+            <p className="hero-description">
+              Information Systems student at UPN Veteran Jakarta. Bridging
+              governance frameworks with data-driven insights to build secure,
+              scalable digital solutions.
+            </p>
           </div>
 
           {/* Lanyard — Full viewport overlay, card can be dragged anywhere freely */}

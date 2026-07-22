@@ -136,13 +136,16 @@ export default function AboutSection() {
             animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
           />
 
-          <p className="about-description">
-            I'm an Information Systems student at UPN "Veteran" Jakarta with a dual focus on
-            <strong> IT Audit & Governance</strong> and <strong>Data Science</strong>. 
-            I specialize in applying frameworks like COBIT 2019, NIST CSF 2.0, and ITIL 
-            to real-world digital transformation challenges, while leveraging machine learning 
-            and AI to extract actionable insights from data.
-          </p>
+          <BlurText
+            text="I'm an Information Systems student at UPN Veteran Jakarta with a dual focus on IT Audit & Governance and Data Science. I specialize in applying frameworks like COBIT 2019, NIST CSF 2.0, and ITIL to real-world digital transformation challenges, while leveraging machine learning and AI to extract actionable insights from data."
+            delay={40}
+            animateBy="words"
+            direction="top"
+            stepDuration={0.25}
+            className="about-description"
+            animationFrom={{ filter: 'blur(8px)', opacity: 0, y: 12 }}
+            animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
+          />
 
           {/* Bio Highlights */}
           <div className="about-highlights">
