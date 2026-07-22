@@ -1,5 +1,6 @@
 import ProfileCard from '../components/ProfileCard';
 import BlurText from '../components/BlurText';
+import { IoSchool, IoShieldCheckmark, IoBarChart, IoDocumentText, IoBusiness } from 'react-icons/io5';
 
 /**
  * AboutSection — Biodata & Profile Card
@@ -10,27 +11,27 @@ import BlurText from '../components/BlurText';
 
 const BIO_HIGHLIGHTS = [
   {
-    icon: '🎓',
+    icon: <IoSchool />,
     label: 'Education',
     text: 'Information Systems @ UPN "Veteran" Jakarta'
   },
   {
-    icon: '🛡️',
+    icon: <IoShieldCheckmark />,
     label: 'Focus',
     text: 'IT Audit & Governance — COBIT, ITIL, NIST, WebQual 4.0'
   },
   {
-    icon: '📊',
+    icon: <IoBarChart />,
     label: 'Data Science',
     text: 'Python, Scikit-Learn, Pandas, Machine Learning, RAG & AI Agents'
   },
   {
-    icon: '📝',
+    icon: <IoDocumentText />,
     label: 'Research',
     text: '3 published academic papers on governance & cybersecurity'
   },
   {
-    icon: '🏛️',
+    icon: <IoBusiness />,
     label: 'Leadership',
     text: 'President of BSO Ar-Risalah FIK UPNVJ'
   }
