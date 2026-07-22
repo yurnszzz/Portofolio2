@@ -125,19 +125,56 @@ body {
   background: rgba(129, 140, 248, 0.5);
 }
 
-/* --- Utility: Background Wrapper for FloatingLines --- */
-.background-wrapper {
-  position: fixed;
+/* --- Utility: Hero Background (FloatingLines — scoped to Hero only, §12.1) --- */
+.hero-bg-wrapper {
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: -1;
   pointer-events: none;
 }
 
-.background-wrapper > * {
+.hero-bg-wrapper > * {
   pointer-events: auto;
+}
+
+/* --- Transition Strip: Hero → ShapeGrid (§12.1) --- */
+.hero-transition-strip {
+  height: 12vh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-bg-primary) 100%
+  );
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Post-Hero Sections with ShapeGrid Background --- */
+.shapegrid-sections {
+  position: relative;
+}
+
+.shapegrid-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.shapegrid-bg-wrapper > * {
+  pointer-events: auto;
+}
+
+/* Ensure section content sits above ShapeGrid */
+.shapegrid-sections > section,
+.shapegrid-sections > footer,
+.shapegrid-sections > .about-section {
+  position: relative;
+  z-index: 1;
 }
 
 /* --- Utility: Content Wrapper --- */

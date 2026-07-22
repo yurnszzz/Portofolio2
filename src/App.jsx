@@ -1,6 +1,7 @@
 import FloatingLines from './components/FloatingLines';
 import BlurText from './components/BlurText';
 import Lanyard from './components/Lanyard';
+import ShapeGrid from './components/ShapeGrid';
 import AboutSection from './sections/AboutSection';
 import ContactSection from './sections/ContactSection';
 import NavSection from './sections/NavSection';
@@ -10,32 +11,37 @@ import NavSection from './sections/NavSection';
  * 
  * Hasan Shofiyyur Rahman Interactive Portfolio
  * Theme: Dark Modern Minimalist / Cosmic Blue
+ * 
+ * Background system (§12.1):
+ * - Hero only → FloatingLines
+ * - Transition strip → gradient fade div
+ * - All post-Hero sections → ShapeGrid
  */
 export default function App() {
   return (
     <>
-      {/* ══════ Global Background — FloatingLines (z-index: -1) ══════ */}
-      <div className="background-wrapper">
-        <FloatingLines
-          interactive={true}
-          mixBlendMode="screen"
-          linesGradient={['#38BDF8', '#818CF8', '#312E81']}
-          animationSpeed={0.3}
-          enabledWaves={['top', 'middle', 'bottom']}
-          lineCount={[6, 8, 5]}
-          lineDistance={[5, 4, 6]}
-          parallax={true}
-          parallaxStrength={0.15}
-          bendRadius={3.0}
-          bendStrength={-1.5}
-          mouseDamping={0.035}
-        />
-      </div>
-
       {/* ══════ Main Content Wrapper ══════ */}
       <div className="content-wrapper">
         {/* ─── HERO SECTION ─── */}
         <section id="hero" className="hero-section">
+          {/* FloatingLines — scoped to Hero only (§12.1) */}
+          <div className="hero-bg-wrapper">
+            <FloatingLines
+              interactive={true}
+              mixBlendMode="screen"
+              linesGradient={['#38BDF8', '#818CF8', '#312E81']}
+              animationSpeed={0.3}
+              enabledWaves={['top', 'middle', 'bottom']}
+              lineCount={[6, 8, 5]}
+              lineDistance={[5, 4, 6]}
+              parallax={true}
+              parallaxStrength={0.15}
+              bendRadius={3.0}
+              bendStrength={-1.5}
+              mouseDamping={0.035}
+            />
+          </div>
+
           {/* Left: Typography — all with BlurText animation */}
           <div className="hero-text">
             <div className="hero-tag">
@@ -127,13 +133,32 @@ export default function App() {
           </div>
         </section>
 
-        {/* ─── ABOUT / BIODATA SECTION ─── */}
-        <AboutSection />
+        {/* ─── TRANSITION STRIP — Hero→ShapeGrid fade (§12.1) ─── */}
+        <div className="hero-transition-strip" />
 
-        {/* Additional sections will be assembled below */}
+        {/* ─── POST-HERO SECTIONS with ShapeGrid background ─── */}
+        <div className="shapegrid-sections">
+          {/* ShapeGrid background layer */}
+          <div className="shapegrid-bg-wrapper">
+            <ShapeGrid
+              direction="diagonal"
+              speed={0.5}
+              squareSize={40}
+              shape="square"
+              borderColor="#2F293A"
+              hoverFillColor="#222"
+              hoverTrailAmount={0}
+            />
+          </div>
 
-        {/* ─── CONTACT / FOOTER ─── */}
-        <ContactSection />
+          {/* ─── ABOUT / BIODATA SECTION ─── */}
+          <AboutSection />
+
+          {/* Additional sections will be assembled below */}
+
+          {/* ─── CONTACT / FOOTER ─── */}
+          <ContactSection />
+        </div>
       </div>
 
       {/* ══════ Fixed Navigation — OptionWheel (z-index: 50) ══════ */}
