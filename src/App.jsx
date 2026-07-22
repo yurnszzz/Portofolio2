@@ -4,6 +4,7 @@ import TextType from './components/TextType';
 import Lanyard from './components/Lanyard';
 import ShapeGrid from './components/ShapeGrid';
 import AboutSection from './sections/AboutSection';
+import SkillsSection from './sections/SkillsSection';
 import ContactSection from './sections/ContactSection';
 import NavSection from './sections/NavSection';
 
@@ -131,7 +132,8 @@ export default function App() {
           {/* ─── ABOUT / BIODATA SECTION ─── */}
           <AboutSection />
 
-          {/* Additional sections will be assembled below */}
+          {/* ─── SKILLS / INTERESTS ─── */}
+          <SkillsSection />
 
           {/* ─── CONTACT / FOOTER ─── */}
           <ContactSection />
