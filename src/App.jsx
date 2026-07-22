@@ -2,6 +2,7 @@ import FloatingLines from './components/FloatingLines';
 import BlurText from './components/BlurText';
 import Lanyard from './components/Lanyard';
 import AboutSection from './sections/AboutSection';
+import ContactSection from './sections/ContactSection';
 
 /**
  * App.jsx — Main Layout & Section Assembly
@@ -129,6 +130,9 @@ export default function App() {
         <AboutSection />
 
         {/* Additional sections will be assembled below */}
+
+        {/* ─── CONTACT / FOOTER ─── */}
+        <ContactSection />
       </div>
     </>
   );
