@@ -601,6 +601,44 @@ a:hover {
 }
 
 /* ═══════════════════════════════════════════════════════
+   Projects Section (CircularGallery)
+   ═══════════════════════════════════════════════════════ */
+
+.projects-section {
+  position: relative;
+  padding: 4rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.projects-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.projects-gallery-wrapper {
+  width: 100%;
+  height: 600px;
+}
+
+@media (max-width: 768px) {
+  .projects-gallery-wrapper {
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-gallery-wrapper {
+    height: 300px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
    Contact / Footer Section
    ═══════════════════════════════════════════════════════ */
 

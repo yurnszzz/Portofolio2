@@ -5,6 +5,7 @@ import Lanyard from './components/Lanyard';
 import ShapeGrid from './components/ShapeGrid';
 import AboutSection from './sections/AboutSection';
 import SkillsSection from './sections/SkillsSection';
+import ProjectsSection from './sections/ProjectsSection';
 import ContactSection from './sections/ContactSection';
 import NavSection from './sections/NavSection';
 
@@ -134,6 +135,9 @@ export default function App() {
 
           {/* ─── SKILLS / INTERESTS ─── */}
           <SkillsSection />
+
+          {/* ─── PROJECTS ─── */}
+          <ProjectsSection />
 
           {/* ─── CONTACT / FOOTER ─── */}
           <ContactSection />
