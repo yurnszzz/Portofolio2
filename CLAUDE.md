@@ -71,13 +71,13 @@ npx shadcn@latest add @react-bits/TextType-JS-CSS
 |---|---|---|
 | `Lanyard` | DONE | Hero section |
 | `FloatingLines` | DONE | Hero background only (see §12.1) |
-| `ProfileCard` | NEEDS FIX | Source deviates from the official React Bits reference (pulled from an external repo), so hover/tilt behavior is weaker than the library demo. Contact bar addition is good and should stay. Contact button target/fallback behavior is defined in §12.4 — implement that, not a hardcoded Outlook link. |
-| `OptionWheel` | PENDING | Repurposed as site navigation, not skills (see §12.3) |
-| `CircularGallery` | PENDING | Projects & publications (see §12.6) |
-| `ShapeGrid` | NEW | Background for all non-Hero sections (see §12.1) |
-| `LogoLoop` | NEW | Skills / social info animation (see §12.5) |
-| `TextType` | NEW | Replaces BlurText on Hero name/intro (see §12.2) |
-| `BlurText` | RELOCATED | Currently on Hero name/intro; move to About Me section or another non-Hero text block once TextType takes over the Hero (see §12.2) |
+| `ProfileCard` | DONE | Contact button: scroll-to-#contact with mailto fallback per §12.4. Hover/tilt uses library-native behavior. |
+| `OptionWheel` | DONE | Repurposed as fixed left-side site navigation (NavSection.jsx, see §12.3) |
+| `CircularGallery` | DONE | Projects section with 5 real project titles per §12.6 (placeholder images until user supplies screenshots) |
+| `ShapeGrid` | DONE | Background for all non-Hero sections with transition strip (see §12.1) |
+| `LogoLoop` | DONE | Skills marquee in SkillsSection.jsx with react-icons (see §12.5) |
+| `TextType` | DONE | Hero name (types once, loop=false) and subtitle (cycles roles). Replaced BlurText on Hero (see §12.2) |
+| `BlurText` | DONE | Relocated to About Me section — tagline and bio paragraph (see §12.2) |
 
 > Import check: `LogoLoop.jsx` uses `export const LogoLoop = memo(...)` — a **named export**, not a default export. Always import it as `import { LogoLoop } from './LogoLoop'`. All other components above (`ProfileCard`, `CircularGallery`, `OptionWheel`, `ShapeGrid`, `TextType`) use `export default`.
 
