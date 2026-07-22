@@ -1,0 +1,602 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   Hasan Portfolio — Cosmic Blue / Dark Modern Minimalist
+   Global Styles & Design Tokens
+   ═══════════════════════════════════════════════════════ */
+
+/* --- CSS Custom Properties (Design Tokens) --- */
+:root {
+  /* Cosmic Blue Palette */
+  --color-bg-primary: #0B0F19;
+  --color-bg-secondary: #0c1929;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #475569;
+
+  /* Accent Gradient Colors */
+  --color-accent-1: #0EA5E9;
+  --color-accent-2: #38BDF8;
+  --color-accent-3: #818CF8;
+  --color-accent-4: #22D3EE;
+
+  /* Typography */
+  --font-heading: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* --- Global Reset & Base --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* --- Selection Style --- */
+::selection {
+  background-color: rgba(56, 189, 248, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* --- Scrollbar (Webkit) --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.5);
+}
+
+/* --- Utility: Background Wrapper for FloatingLines --- */
+.background-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.background-wrapper > * {
+  pointer-events: auto;
+}
+
+/* --- Utility: Content Wrapper --- */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Link Defaults --- */
+a {
+  color: var(--color-accent-2);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-accent-4);
+}
+
+/* --- Gradient Text Utility --- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-2), var(--color-accent-3), var(--color-accent-4));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BlurText Base Styles
+   ═══════════════════════════════════════════════════════ */
+
+.blur-text-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Hero Section — Text Left + Lanyard Overlay from Top
+   ═══════════════════════════════════════════════════════ */
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 2rem 4rem;
+  overflow: visible;
+}
+
+/* ─── Left Column: Typography ─── */
+.hero-text {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  max-width: 640px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-text * {
+  pointer-events: none;
+}
+
+/* Availability tag */
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  margin-bottom: 1.5rem;
+}
+
+.hero-tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+  50% { opacity: 0.6; box-shadow: 0 0 16px rgba(34, 197, 94, 0.3); }
+}
+
+.hero-tag-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Name text container — holds both white and gradient parts */
+.hero-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  margin-bottom: 0.75rem;
+  overflow: visible;
+}
+
+/* White portion: "Hasan Shofiyyur" */
+.hero-name-white {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow: visible;
+  color: #F8FAFC;
+  filter: drop-shadow(0 0 30px rgba(11, 15, 25, 0.9))
+          drop-shadow(0 0 60px rgba(11, 15, 25, 0.7));
+}
+
+/* Gradient portion: "Rahman" — cosmic blue */
+.hero-name-gradient {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  overflow: visible;
+  margin-left: 0.3em;
+  background: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(11, 15, 25, 0.9))
+          drop-shadow(0 0 60px rgba(11, 15, 25, 0.7));
+}
+
+/* Subtitle */
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  text-shadow:
+    0 0 20px rgba(11, 15, 25, 0.95),
+    0 0 40px rgba(11, 15, 25, 0.8);
+  margin-bottom: 1.25rem;
+}
+
+/* Description paragraph */
+.hero-description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin-bottom: 0;
+}
+
+/* ─── Lanyard Overlay — Full viewport so card can be dragged anywhere ─── */
+.hero-lanyard-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Let the Three.js canvas capture pointer events for drag */
+.hero-lanyard-overlay canvas {
+  pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════════════════════
+   About / Biodata Section
+   ═══════════════════════════════════════════════════════ */
+
+.about-section {
+  position: relative;
+  padding: 6rem 4rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Section Header */
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.section-title-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.4) 0%, transparent 100%);
+}
+
+/* Two-Column Content */
+.about-content {
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+}
+
+/* Left: ProfileCard Wrapper */
+.about-card-wrapper {
+  flex-shrink: 0;
+  width: 340px;
+  position: sticky;
+  top: 4rem;
+}
+
+/* Right: Bio Text */
+.about-bio {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-tagline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  background: linear-gradient(135deg, var(--color-accent-2), var(--color-accent-3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.about-description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+}
+
+.about-description strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* Bio Highlights */
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.about-highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(56, 189, 248, 0.04);
+  border: 1px solid rgba(56, 189, 248, 0.08);
+  border-radius: 12px;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.about-highlight-item:hover {
+  background: rgba(56, 189, 248, 0.08);
+  border-color: rgba(56, 189, 248, 0.15);
+}
+
+.about-highlight-icon {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.about-highlight-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.about-highlight-label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent-2);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.about-highlight-text {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* Social Links */
+.about-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.about-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: rgba(129, 140, 248, 0.06);
+  border: 1px solid rgba(129, 140, 248, 0.12);
+  border-radius: 100px;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.about-social-link:hover {
+  color: var(--color-text-primary);
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  transform: translateY(-1px);
+}
+
+.about-social-link svg {
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.about-social-link:hover svg {
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════
+   Responsive Breakpoints
+   ═══════════════════════════════════════════════════════ */
+
+/* Large tablets / small laptops */
+@media (max-width: 1024px) {
+  .hero-section {
+    padding: 2rem;
+  }
+
+  .hero-name-white,
+  .hero-name-gradient {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+  }
+
+  .about-section {
+    padding: 4rem 2rem;
+  }
+
+  .about-content {
+    gap: 2.5rem;
+  }
+
+  .about-card-wrapper {
+    width: 300px;
+  }
+}
+
+/* Tablets and below — stack vertically */
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    min-height: auto;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4rem;
+  }
+
+  .hero-name-row {
+    justify-content: center;
+  }
+
+  .hero-name-white,
+  .hero-name-gradient {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    justify-content: center;
+  }
+
+  .hero-description {
+    text-align: center;
+  }
+
+  .hero-lanyard-overlay {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    top: auto;
+    right: auto;
+  }
+
+  .about-section {
+    padding: 3rem 1.5rem;
+  }
+
+  .about-content {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .about-card-wrapper {
+    width: 100%;
+    max-width: 340px;
+    position: static;
+  }
+
+  .about-bio {
+    align-items: center;
+    text-align: center;
+  }
+
+  .about-description {
+    text-align: center;
+  }
+
+  .about-highlights {
+    max-width: 480px;
+  }
+
+  .about-social-links {
+    justify-content: center;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 1.5rem 1rem;
+  }
+
+  .hero-text {
+    padding-top: 3rem;
+  }
+
+  .hero-name-white,
+  .hero-name-gradient {
+    font-size: 1.6rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-description {
+    font-size: 0.85rem;
+  }
+
+  .hero-lanyard-overlay {
+    height: 60vh;
+  }
+
+  .about-section {
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+
+  .about-highlight-item {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .about-highlight-text {
+    font-size: 0.82rem;
+  }
+}
