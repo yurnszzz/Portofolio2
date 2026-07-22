@@ -3,6 +3,7 @@ import BlurText from './components/BlurText';
 import Lanyard from './components/Lanyard';
 import AboutSection from './sections/AboutSection';
 import ContactSection from './sections/ContactSection';
+import NavSection from './sections/NavSection';
 
 /**
  * App.jsx — Main Layout & Section Assembly
@@ -134,6 +135,9 @@ export default function App() {
         {/* ─── CONTACT / FOOTER ─── */}
         <ContactSection />
       </div>
+
+      {/* ══════ Fixed Navigation — OptionWheel (z-index: 50) ══════ */}
+      <NavSection />
     </>
   );
 }
