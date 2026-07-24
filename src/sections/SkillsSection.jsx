@@ -1,8 +1,9 @@
 /**
  * SkillsSection — Skills / Interests Marquee
  *
- * Per CLAUDE.md §12.5: LogoLoop replaces the old OptionWheel-based skills list.
+ * LogoLoop replaces the old OptionWheel-based skills list.
  * Uses react-icons/si where a matching icon exists, text-only node fallbacks otherwise.
+ * NO glass frame — keeps the open, flowing feel.
  */
 import { LogoLoop } from '../components/LogoLoop';
 import { SiPython, SiScikitlearn, SiGooglecolab } from 'react-icons/si';
@@ -32,7 +33,7 @@ export default function SkillsSection() {
         logoHeight={48}
         gap={48}
         fadeOut
-        fadeOutColor="#0B0F19"
+        fadeOutColor="transparent"
         pauseOnHover
         scaleOnHover
         ariaLabel="Skills and competencies"

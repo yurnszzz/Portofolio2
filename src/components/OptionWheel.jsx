@@ -20,6 +20,7 @@ const OptionWheel = ({
   items = DEFAULT_ITEMS,
   defaultSelected = 3,
   onChange,
+  onItemClick,
   textColor = '#a6a6a6',
   activeColor = '#ffffff',
   side = 'left',
@@ -46,6 +47,7 @@ const OptionWheel = ({
   const lastRef = useRef(0);
   const cfgRef = useRef({});
   const onChangeRef = useRef(onChange);
+  const onItemClickRef = useRef(onItemClick);
   const selectedRef = useRef(defaultSelected);
   const wheelTimerRef = useRef(null);
   const dragRef = useRef(null);
@@ -59,6 +61,7 @@ const OptionWheel = ({
   const remPx = typeof window !== 'undefined' ? parseFloat(getComputedStyle(document.documentElement).fontSize) || 16 : 16;
 
   onChangeRef.current = onChange;
+  onItemClickRef.current = onItemClick;
   cfgRef.current = {
     count: items.length,
     items,
@@ -234,6 +237,8 @@ const OptionWheel = ({
         else if (d < -cfg.count / 2) d += cfg.count;
       }
       applyTarget(cur + d, true);
+      // Fire the click callback so consumers can navigate on click only
+      onItemClickRef.current?.(index, cfg.items[index]);
     },
     [applyTarget]
   );
@@ -251,12 +256,44 @@ const OptionWheel = ({
   );
 
   useEffect(() => {
+    // Immediately lay out items synchronously so they're never stacked.
+    // Then startLoop via applyTarget keeps them animated if needed.
+    const cfg = cfgRef.current;
+    const target = targetRef.current;
+    const els = itemRefs.current;
+    const n = cfg.count;
+    const mirror = cfg.side === 'right' ? -1 : 1;
+    const tiltRad = (cfg.tilt * Math.PI) / 180;
+    const R = tiltRad > 0.0005 ? cfg.rowH / tiltRad : 0;
+    for (let i = 0; i < n; i++) {
+      const el = els[i];
+      if (!el) continue;
+      let d = i - target;
+      const dist = Math.abs(d);
+      let x = 0;
+      let y = d * cfg.rowH;
+      let rot = 0;
+      if (R > 0) {
+        const ang = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, d * tiltRad));
+        y = R * Math.sin(ang);
+        x = -mirror * R * (1 - Math.cos(ang)) * cfg.curve;
+        rot = (mirror * ang * 180) / Math.PI;
+      }
+      el.style.transform = `translate(${x.toFixed(2)}px, calc(${y.toFixed(2)}px - 50%)) rotate(${rot.toFixed(3)}deg)`;
+      el.style.opacity = String(Math.max(cfg.minOpacity, 1 - dist * cfg.fade));
+      el.style.filter = cfg.blur > 0 ? `blur(${(dist * cfg.blur).toFixed(2)}px)` : 'none';
+      el.style.setProperty('--ow-p', Math.max(0, 1 - Math.min(dist, 1)).toFixed(4));
+    }
+    posRef.current = target;
     applyTarget(targetRef.current, false);
   }, [items, fontSize, spacing, curve, tilt, blur, fade, minOpacity, side, loop, smoothing, applyTarget]);
 
   useEffect(
     () => () => {
-      if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
+      if (rafRef.current != null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
       audioRef.current?.pause();
     },
     []

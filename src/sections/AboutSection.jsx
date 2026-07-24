@@ -3,8 +3,8 @@ import BlurText from '../components/BlurText';
 import { IoSchool, IoShieldCheckmark, IoBarChart, IoDocumentText, IoBusiness } from 'react-icons/io5';
 
 /**
- * AboutSection — Biodata & Profile Card
- * 
+ * AboutSection — Biodata & Profile Card (with glassmorphism frame)
+ *
  * Layout: Left = Interactive ProfileCard, Right = Detailed Bio
  * Per CLAUDE.md Section 12.3
  */
@@ -18,17 +18,17 @@ const BIO_HIGHLIGHTS = [
   {
     icon: <IoShieldCheckmark />,
     label: 'Focus',
-    text: 'IT Audit & Governance — COBIT, ITIL, NIST, WebQual 4.0'
+    text: 'IT Audit & Governance, Studied COBIT 2019, ITIL v3 & v4, NIST CSF 2.0, NIST SP 800-30, WebQual 4.0, Octave Allegro, ISO 27001'
   },
   {
     icon: <IoBarChart />,
     label: 'Data Science',
-    text: 'Python, Scikit-Learn, Pandas, Machine Learning, RAG & AI Agents'
+    text: 'Python, Scikit-Learn, Pandas, Machine Learning, Deep Learning'
   },
   {
     icon: <IoDocumentText />,
     label: 'Research',
-    text: '3 published academic papers on governance & cybersecurity'
+    text: '3 published academic papers on IT Audit & Database System'
   },
   {
     icon: <IoBusiness />,
@@ -88,94 +88,96 @@ const SOCIAL_LINKS = [
 export default function AboutSection() {
   return (
     <section id="about" className="about-section">
-      {/* Section Header */}
-      <div className="about-header">
-        <BlurText
-          text="About Me"
-          delay={100}
-          animateBy="words"
-          direction="top"
-          stepDuration={0.4}
-          className="section-title"
-          animationFrom={{ filter: 'blur(12px)', opacity: 0, y: 20 }}
-          animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
-        />
-        <div className="section-title-line" />
-      </div>
-
-      <div className="about-content">
-        {/* Left: Interactive ProfileCard */}
-        <div className="about-card-wrapper">
-          <ProfileCard
-            avatarUrl="/Photo_Profile.png"
-            iconUrl=""
-            grainUrl=""
-            name="Hasan S. Rahman"
-            title="Data Science & IT Audit"
-            handle="yurnsz"
-            status="Open to opportunities"
-            contactText="Contact"
-            showUserInfo={true}
-            enableTilt={true}
-            behindGlowEnabled={true}
-            behindGlowColor="rgba(14, 165, 233, 0.4)"
-            behindGlowSize="50%"
-            innerGradient="linear-gradient(145deg, rgba(30,58,138,0.4) 0%, rgba(2,6,23,0.8) 100%)"
+      <div className="glass-frame about-glass">
+        {/* Section Header */}
+        <div className="about-header">
+          <BlurText
+            text="About Me"
+            delay={100}
+            animateBy="words"
+            direction="top"
+            stepDuration={0.4}
+            className="section-title"
+            animationFrom={{ filter: 'blur(12px)', opacity: 0, y: 20 }}
+            animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
           />
+          <div className="section-title-line" />
         </div>
 
-        {/* Right: Bio Details */}
-        <div className="about-bio">
-          <BlurText
-            text="Bridging compliance frameworks with data-driven decision making."
-            delay={60}
-            animateBy="words"
-            direction="top"
-            stepDuration={0.3}
-            className="about-tagline"
-            animationFrom={{ filter: 'blur(8px)', opacity: 0, y: 15 }}
-            animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
-          />
-
-          <BlurText
-            text="I'm an Information Systems student at UPN Veteran Jakarta with a dual focus on IT Audit & Governance and Data Science. I specialize in applying frameworks like COBIT 2019, NIST CSF 2.0, and ITIL to real-world digital transformation challenges, while leveraging machine learning and AI to extract actionable insights from data."
-            delay={40}
-            animateBy="words"
-            direction="top"
-            stepDuration={0.25}
-            className="about-description"
-            animationFrom={{ filter: 'blur(8px)', opacity: 0, y: 12 }}
-            animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
-          />
-
-          {/* Bio Highlights */}
-          <div className="about-highlights">
-            {BIO_HIGHLIGHTS.map((item, i) => (
-              <div key={i} className="about-highlight-item">
-                <span className="about-highlight-icon">{item.icon}</span>
-                <div className="about-highlight-content">
-                  <span className="about-highlight-label">{item.label}</span>
-                  <span className="about-highlight-text">{item.text}</span>
-                </div>
-              </div>
-            ))}
+        <div className="about-content">
+          {/* Left: Interactive ProfileCard */}
+          <div className="about-card-wrapper">
+            <ProfileCard
+              avatarUrl="/Photo_Profile.png"
+              iconUrl="/iconpattern.png"
+              grainUrl=""
+              name="Hasan S. Rahman"
+              title="Data Science & IT Audit"
+              handle="yurnsz"
+              status="Open to opportunities"
+              contactText="Contact"
+              showUserInfo={true}
+              enableTilt={true}
+              behindGlowEnabled={true}
+              behindGlowColor="rgba(14, 165, 233, 0.4)"
+              behindGlowSize="50%"
+              innerGradient="linear-gradient(145deg, rgba(30,58,138,0.4) 0%, rgba(2,6,23,0.8) 100%)"
+            />
           </div>
 
-          {/* Social Links */}
-          <div className="about-social-links">
-            {SOCIAL_LINKS.map((link, i) => (
-              <a
-                key={i}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="about-social-link"
-                aria-label={link.name}
-              >
-                {link.icon}
-                <span>{link.name}</span>
-              </a>
-            ))}
+          {/* Right: Bio Details */}
+          <div className="about-bio">
+            <BlurText
+              text="Bridging compliance frameworks with data-driven decision making."
+              delay={60}
+              animateBy="words"
+              direction="top"
+              stepDuration={0.3}
+              className="about-tagline"
+              animationFrom={{ filter: 'blur(8px)', opacity: 0, y: 15 }}
+              animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
+            />
+
+            <BlurText
+              text="I'm an Information Systems student at UPN Veteran Jakarta specializing in IT Audit, Technology Risk, and Governance. I focus on applying industry frameworks such as NIST CSF 2.0, NIST SP 800-30, COBIT 2019, and OCTAVE Allegro to evaluate technical controls, identify system vulnerabilities, and design actionable risk mitigation roadmaps. Alongside my audit focus, my exploration in Data Science sharpens my analytical rigor and attention to detail when evaluating complex data, logs, and audit evidence."
+              delay={40}
+              animateBy="words"
+              direction="top"
+              stepDuration={0.25}
+              className="about-description"
+              animationFrom={{ filter: 'blur(8px)', opacity: 0, y: 12 }}
+              animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
+            />
+
+            {/* Bio Highlights */}
+            <div className="about-highlights">
+              {BIO_HIGHLIGHTS.map((item, i) => (
+                <div key={i} className="about-highlight-item">
+                  <span className="about-highlight-icon">{item.icon}</span>
+                  <div className="about-highlight-content">
+                    <span className="about-highlight-label">{item.label}</span>
+                    <span className="about-highlight-text">{item.text}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Social Links */}
+            <div className="about-social-links">
+              {SOCIAL_LINKS.map((link, i) => (
+                <a
+                  key={i}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="about-social-link"
+                  aria-label={link.name}
+                >
+                  {link.icon}
+                  <span>{link.name}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

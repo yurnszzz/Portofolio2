@@ -2,7 +2,6 @@ import FloatingLines from './components/FloatingLines';
 import BlurText from './components/BlurText';
 import TextType from './components/TextType';
 import Lanyard from './components/Lanyard';
-import ShapeGrid from './components/ShapeGrid';
 import AboutSection from './sections/AboutSection';
 import SkillsSection from './sections/SkillsSection';
 import ProjectsSection from './sections/ProjectsSection';
@@ -10,43 +9,104 @@ import ContactSection from './sections/ContactSection';
 import NavSection from './sections/NavSection';
 
 /**
+ * MobileNav — Fixed bottom navbar, visible only on mobile (≤768px via CSS).
+ */
+function MobileNav() {
+  const items = [
+    {
+      label: 'Home',
+      anchor: 'hero',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      )
+    },
+    {
+      label: 'About',
+      anchor: 'about',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      )
+    },
+    {
+      label: 'Skills',
+      anchor: 'skills',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      )
+    },
+    {
+      label: 'Projects',
+      anchor: 'projects',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      )
+    },
+    {
+      label: 'Contact',
+      anchor: 'contact',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      )
+    }
+  ];
+
+  return (
+    <nav className="mobile-nav" aria-label="Mobile navigation">
+      {items.map(({ label, anchor, icon }) => (
+        <button
+          key={anchor}
+          className="mobile-nav__item"
+          onClick={() => {
+            const el = document.getElementById(anchor);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+          aria-label={`Go to ${label}`}
+        >
+          {icon}
+          <span className="mobile-nav__label">{label}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+/**
  * App.jsx — Main Layout & Section Assembly
  * 
  * Hasan Shofiyyur Rahman Interactive Portfolio
  * Theme: Dark Modern Minimalist / Cosmic Blue
  * 
- * Background system (§12.1):
- * - Hero only → FloatingLines
- * - Transition strip → gradient fade div
- * - All post-Hero sections → ShapeGrid
+ * Background: FloatingLines covers the entire page (unified).
+ * Content sections use glassmorphism frames for readability.
+ * OptionWheel lives in its own scrollable "Table of Contents" section.
  */
 export default function App() {
   return (
     <>
+      {/* ══════ Full-Page FloatingLines Background ══════ */}
+      <div className="global-bg-wrapper">
+        <FloatingLines
+          interactive={true}
+          mixBlendMode="screen"
+          linesGradient={['#38BDF8', '#818CF8', '#312E81']}
+          animationSpeed={0.3}
+          enabledWaves={['top', 'middle', 'bottom']}
+          lineCount={[6, 8, 5]}
+          lineDistance={[5, 4, 6]}
+          parallax={true}
+          parallaxStrength={0.15}
+          bendRadius={3.0}
+          bendStrength={-1.5}
+          mouseDamping={0.035}
+        />
+      </div>
+
       {/* ══════ Main Content Wrapper ══════ */}
       <div className="content-wrapper">
-        {/* ─── HERO SECTION ─── */}
+        {/* ─── SECTION 1: HERO ─── */}
         <section id="hero" className="hero-section">
-          {/* FloatingLines — scoped to Hero only (§12.1) */}
-          <div className="hero-bg-wrapper">
-            <FloatingLines
-              interactive={true}
-              mixBlendMode="screen"
-              linesGradient={['#38BDF8', '#818CF8', '#312E81']}
-              animationSpeed={0.3}
-              enabledWaves={['top', 'middle', 'bottom']}
-              lineCount={[6, 8, 5]}
-              lineDistance={[5, 4, 6]}
-              parallax={true}
-              parallaxStrength={0.15}
-              bendRadius={3.0}
-              bendStrength={-1.5}
-              mouseDamping={0.035}
-            />
-          </div>
-
-          {/* Left: Typography — all with BlurText animation */}
-          <div className="hero-text">
+          {/* Left: Typography — glass frame for readability */}
+          <div className="hero-text glass-frame hero-glass">
             <div className="hero-tag">
               <span className="hero-tag-dot" />
               <BlurText
@@ -63,7 +123,7 @@ export default function App() {
               />
             </div>
 
-            {/* Name — TextType types once and stops (§12.2) */}
+            {/* Name — TextType types once and stops */}
             <div className="hero-name-row">
               <TextType
                 text={['Hasan Shofiyyur Rahman']}
@@ -77,7 +137,7 @@ export default function App() {
               />
             </div>
 
-            {/* Subtitle — cycles through roles (§12.2) */}
+            {/* Subtitle — cycles through roles */}
             <TextType
               text={['IT Audit & Governance', 'Data Science & AI', 'Research & Publications']}
               typingSpeed={40}
@@ -112,40 +172,24 @@ export default function App() {
           </div>
         </section>
 
-        {/* ─── TRANSITION STRIP — Hero→ShapeGrid fade (§12.1) ─── */}
-        <div className="hero-transition-strip" />
+        {/* ─── SECTION 2: TABLE OF CONTENTS (OptionWheel) ─── */}
+        <NavSection />
 
-        {/* ─── POST-HERO SECTIONS with ShapeGrid background ─── */}
-        <div className="shapegrid-sections">
-          {/* ShapeGrid background layer */}
-          <div className="shapegrid-bg-wrapper">
-            <ShapeGrid
-              direction="diagonal"
-              speed={0.5}
-              squareSize={40}
-              shape="square"
-              borderColor="#2F293A"
-              hoverFillColor="#222"
-              hoverTrailAmount={0}
-            />
-          </div>
+        {/* ─── SECTION 3: ABOUT / BIODATA ─── */}
+        <AboutSection />
 
-          {/* ─── ABOUT / BIODATA SECTION ─── */}
-          <AboutSection />
+        {/* ─── SECTION 4: SKILLS / INTERESTS ─── */}
+        <SkillsSection />
 
-          {/* ─── SKILLS / INTERESTS ─── */}
-          <SkillsSection />
+        {/* ─── SECTION 5: PROJECTS ─── */}
+        <ProjectsSection />
 
-          {/* ─── PROJECTS ─── */}
-          <ProjectsSection />
-
-          {/* ─── CONTACT / FOOTER ─── */}
-          <ContactSection />
-        </div>
+        {/* ─── SECTION 6: CONTACT / FOOTER ─── */}
+        <ContactSection />
       </div>
 
-      {/* ══════ Fixed Navigation — OptionWheel (z-index: 50) ══════ */}
-      <NavSection />
+      {/* ══════ Mobile Bottom Navbar (hidden on desktop) ══════ */}
+      <MobileNav />
     </>
   );
 }

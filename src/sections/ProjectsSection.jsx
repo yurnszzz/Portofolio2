@@ -1,18 +1,14 @@
 /**
  * ProjectsSection — Project Showcase via CircularGallery
  *
- * Per CLAUDE.md §12.6: Displays visual cards of real projects using
- * CircularGallery (OGL-based 3D orbit gallery).
- *
- * Note: Project images are placeholder (picsum) until the user supplies
- * real screenshots. The user has agreed to provide these later.
+ * No glass frame — the 3D gallery looks best floating freely.
  */
 import CircularGallery from '../components/CircularGallery';
 
 const PROJECT_ITEMS = [
   {
     image: 'https://picsum.photos/seed/heartdisease/800/600',
-    text: 'Heart Disease Prediction'
+    text: 'RME Cybersecurity Assessment'
   },
   {
     image: 'https://picsum.photos/seed/tangselhouse/800/600',
@@ -28,7 +24,7 @@ const PROJECT_ITEMS = [
   },
   {
     image: 'https://picsum.photos/seed/rmecyber/800/600',
-    text: 'RME Cybersecurity Assessment'
+    text: 'Heart Disease Prediction'
   }
 ];
 
