@@ -3,12 +3,12 @@ import BlurText from '../components/BlurText';
 /**
  * ContactSection — Get in Touch with liquid glass frame
  *
- * Premium glassmorphism design with grid-based contact links.
+ * Premium glassmorphism design with grid-based contact links & developer terminal style.
  */
 
 const CONTACT_LINKS = [
   {
-    label: 'Email',
+    label: '// Email',
     href: 'mailto:hasanshofiyyur@gmail.com',
     detail: 'hasanshofiyyur@gmail.com',
     icon: (
@@ -16,7 +16,7 @@ const CONTACT_LINKS = [
     )
   },
   {
-    label: 'GitHub',
+    label: '// GitHub',
     href: 'https://github.com/yurnszzz',
     detail: '@yurnszzz',
     icon: (
@@ -24,7 +24,7 @@ const CONTACT_LINKS = [
     )
   },
   {
-    label: 'LinkedIn',
+    label: '// LinkedIn',
     href: 'https://www.linkedin.com/in/hasan-shofiyyur-rahman-b03340320/',
     detail: 'Hasan Shofiyyur Rahman',
     icon: (
@@ -32,15 +32,15 @@ const CONTACT_LINKS = [
     )
   },
   {
-    label: 'Google Scholar',
+    label: '// Scholar',
     href: 'https://scholar.google.com/citations?user=eWdyj7kAAAAJ&hl=id',
-    detail: 'Publications',
+    detail: 'Research & Publications',
     icon: (
       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg>
     )
   },
   {
-    label: 'Kaggle',
+    label: '// Kaggle',
     href: 'https://www.kaggle.com/hasansr',
     detail: 'ML Competitions',
     icon: (
@@ -48,7 +48,7 @@ const CONTACT_LINKS = [
     )
   },
   {
-    label: 'Instagram',
+    label: '// Instagram',
     href: 'https://www.instagram.com/yurnsz?igsh=azExeXcwOTBpZTZt',
     detail: '@yurnsz',
     icon: (
@@ -61,19 +61,22 @@ export default function ContactSection() {
   return (
     <footer id="contact" className="contact-section">
       <div className="glass-frame contact-glass">
-        {/* Header */}
-        <div className="contact-header">
-          <BlurText
-            text="Get in Touch"
-            delay={100}
-            animateBy="words"
-            direction="top"
-            stepDuration={0.4}
-            className="section-title"
-            animationFrom={{ filter: 'blur(12px)', opacity: 0, y: 20 }}
-            animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
-          />
-          <div className="section-title-line" />
+        {/* Terminal Header */}
+        <div className="terminal-header">
+          <span className="terminal-prompt">$ ping -c 4 hasan.dev</span>
+          <div className="contact-header">
+            <BlurText
+              text="Get in Touch"
+              delay={100}
+              animateBy="words"
+              direction="top"
+              stepDuration={0.4}
+              className="section-title terminal-title"
+              animationFrom={{ filter: 'blur(12px)', opacity: 0, y: 20 }}
+              animationTo={[{ filter: 'blur(0px)', opacity: 1, y: 0 }]}
+            />
+            <div className="section-title-line" />
+          </div>
         </div>
 
         <p className="contact-tagline">
@@ -92,7 +95,7 @@ export default function ContactSection() {
               aria-label={link.label}
             >
               <span className="contact-card-icon">{link.icon}</span>
-              <span className="contact-card-label">{link.label}</span>
+              <span className="contact-card-label code-style-card-label">{link.label}</span>
               <span className="contact-card-detail">{link.detail}</span>
             </a>
           ))}
@@ -100,7 +103,7 @@ export default function ContactSection() {
 
         {/* Copyright */}
         <p className="contact-copyright">
-          © {new Date().getFullYear()} Hasan Shofiyyur Rahman
+          // © {new Date().getFullYear()} Hasan Shofiyyur Rahman. All rights reserved.
         </p>
       </div>
     </footer>
