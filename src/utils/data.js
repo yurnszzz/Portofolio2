@@ -420,5 +420,5 @@ export const SKILLS = {
   technical: ["Control Testing", "Risk Assessment", "Gap Analysis", "Maturity Assessment", "Service Level Management (SLA/OLA/UC)", "Incident & Problem Management", "Business Impact Analysis (BIA)", "Python (Pandas, Scikit-learn)", "SQL (MySQL)", "Git/GitHub", "MS Excel Advanced Modeling"],
   exploratoryAnalytics: ["Data Integrity Auditing", "Log & Anomaly Analysis", "Python (Pandas, Scikit-learn)", "SQL (MySQL)", "Git/GitHub", "MS Excel Advanced Modeling"],
   certifications: CERTIFICATIONS,
-  languages: ["Indonesian (Native)", "English (Professional Working Proficiency / Intermediate - B1)"]
+  languages: ["Indonesian (Native)", "English (Professional Working Proficiency)"]
 };
