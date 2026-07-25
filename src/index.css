@@ -261,12 +261,7 @@ body {
 }
 
 .hero-lanyard-overlay canvas {
-  /* Restrict hit-area to right half so hero-text/button on the left stays clickable.
-     setPointerCapture in Band's onPointerDown keeps delivering pointermove/pointerup
-     across the full viewport once a drag is initiated — card still renders on top
-     everywhere (z-index:30) but only intercepts new pointer-down events on the right. */
   pointer-events: auto;
-  clip-path: inset(0 0 0 50%);
 }
 
 /* ═══════════════════════════════════════════════════════
