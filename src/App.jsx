@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import FloatingLines from './components/FloatingLines';
-import BlurText from './components/BlurText';
 import TextType from './components/TextType';
 import Lanyard from './components/Lanyard';
 import Dock from './components/Dock';
