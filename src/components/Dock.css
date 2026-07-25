@@ -88,3 +88,9 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   pointer-events: none;
 }
+
+/* Hide dock when any modal is open — prevents dock from
+   overlapping action buttons at the bottom of modals on mobile */
+#root:has(.modal-backdrop) .dock-panel {
+  display: none;
+}
