@@ -51,8 +51,7 @@ export default function CvPreviewModal({ isOpen, onClose }) {
           {/* Action Buttons Grid */}
           <div className="modal-footer-action-grid">
             <a
-              href="/cv.pdf"
-              download="Hasan_Shofiyyur_Rahman_CV.pdf"
+              href="https://drive.google.com/uc?export=download&id=1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF"
               target="_blank"
               rel="noopener noreferrer"
               className="modal-action-btn primary-btn"

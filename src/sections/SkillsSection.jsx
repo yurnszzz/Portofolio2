@@ -38,9 +38,8 @@ export default function SkillsSection() {
         </div>
 
         <a
-          href="/cv.pdf"
+          href="https://drive.google.com/uc?export=download&id=1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF"
           target="_blank"
-          download="Hasan_Shofiyyur_Rahman_CV.pdf"
           rel="noopener noreferrer"
           className="skills-cv-btn glass-btn"
         >
