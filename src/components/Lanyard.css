@@ -8,6 +8,7 @@
   align-items: center;
   transform: scale(1);
   transform-origin: center;
+  pointer-events: none; /* wrapper itself must not intercept clicks */
 }
 
 /* Ensure canvas fills the wrapper */

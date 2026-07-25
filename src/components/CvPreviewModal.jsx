@@ -41,9 +41,10 @@ export default function CvPreviewModal({ isOpen, onClose }) {
           {/* Embedded PDF Viewer Container */}
           <div className="cv-iframe-container">
             <iframe
-              src="/cv.pdf#toolbar=1&navpanes=0&scrollbar=1"
+              src="https://drive.google.com/file/d/1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF/preview"
               title="Hasan Shofiyyur Rahman CV Preview"
               className="cv-pdf-iframe"
+              allow="autoplay"
             />
           </div>
 
@@ -60,7 +61,7 @@ export default function CvPreviewModal({ isOpen, onClose }) {
               <span>Download Formal PDF</span>
             </a>
             <a
-              href="/cv.pdf"
+              href="https://drive.google.com/file/d/1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF/view"
               target="_blank"
               rel="noopener noreferrer"
               className="modal-action-btn glass-btn"

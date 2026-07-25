@@ -119,7 +119,6 @@ export default function Lanyard({
   lanyardWidth = 1
 }) {
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
-  // Shared ref so Band can toggle pointer-events on the canvas DOM element
   const wrapperRef = useRef(null);
 
   useEffect(() => {
@@ -128,28 +127,35 @@ export default function Lanyard({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Enable canvas pointer-events only when cursor is in the right half of the
+  // viewport (where the card visually rests). Left half stays pass-through so
+  // the hero button can be clicked.
+  // setPointerCapture in Band's onPointerDown ensures that once a drag begins,
+  // the browser keeps delivering pointermove/up to the canvas even if the CSS
+  // value flips back to 'none' while the cursor crosses to the left.
+  useEffect(() => {
+    const getCanvas = () => wrapperRef.current?.querySelector('canvas');
+    const handleMouseMove = (e) => {
+      const canvas = getCanvas();
+      if (!canvas) return;
+      canvas.style.pointerEvents = e.clientX > window.innerWidth / 2 ? 'auto' : 'none';
+    };
+    document.addEventListener('mousemove', handleMouseMove);
+    return () => document.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
   // Don't render on mobile for performance
   if (isMobile) return null;
 
-  const setCanvasPointerEvents = (value) => {
-    const canvas = wrapperRef.current?.querySelector('canvas');
-    if (canvas) canvas.style.pointerEvents = value;
-  };
-
   return (
-    <div
-      className="lanyard-wrapper"
-      ref={wrapperRef}
-      onMouseEnter={() => setCanvasPointerEvents('auto')}
-      onMouseLeave={() => setCanvasPointerEvents('none')}
-    >
+    <div className="lanyard-wrapper" ref={wrapperRef}>
       <Canvas
         camera={{ position: position, fov: fov }}
         dpr={[1, 2]}
         gl={{ alpha: transparent }}
         onCreated={({ gl }) => {
           gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1);
-          // Start with pointer-events disabled; enabled only on mouse-enter
+          // Start with pointer-events off; mousemove handler enables it on right half
           gl.domElement.style.pointerEvents = 'none';
         }}
       >
@@ -160,7 +166,6 @@ export default function Lanyard({
             backImage={backImage}
             imageFit={imageFit}
             lanyardWidth={lanyardWidth}
-            wrapperRef={wrapperRef}
           />
         </Physics>
         <Environment blur={0.75}>
@@ -198,8 +203,7 @@ function Band({
   frontImage = null,
   backImage = null,
   imageFit = 'cover',
-  lanyardWidth = 1,
-  wrapperRef = null
+  lanyardWidth = 1
 }) {
   const band = useRef(),
     fixed = useRef(),
@@ -271,17 +275,6 @@ function Band({
   );
   const [dragged, drag] = useState(false);
   const [hovered, hover] = useState(false);
-
-  // While dragging, the user may leave the wrapper div (triggering onMouseLeave →
-  // pointer-events:none), but we must keep the canvas active so pointermove/up
-  // continue reaching Three.js. setPointerCapture already ensures browser-level
-  // capture, but explicit pointer-events:auto guards the style.
-  useEffect(() => {
-    const canvas = wrapperRef?.current?.querySelector('canvas');
-    if (!canvas) return;
-    if (dragged) canvas.style.pointerEvents = 'auto';
-    else if (!hovered) canvas.style.pointerEvents = 'none';
-  }, [dragged, hovered, wrapperRef]);
 
   // Shortened rope segments (0.7 instead of 1) so the larger card
   // doesn't hang too far below the viewport top edge
