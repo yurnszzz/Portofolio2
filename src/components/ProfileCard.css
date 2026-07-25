@@ -56,12 +56,20 @@
   );
   filter: blur(50px) saturate(1.1);
   opacity: calc(0.8 * var(--card-opacity));
-  transition: opacity 200ms ease;
+  /* Skip GPU compositing of the 50px blur while invisible (opacity 0) */
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s 200ms;
 }
 
 .pc-card-wrapper:hover,
 .pc-card-wrapper.active {
   --card-opacity: 1;
+}
+
+.pc-card-wrapper:hover .pc-behind,
+.pc-card-wrapper.active .pc-behind {
+  visibility: visible;
+  transition: opacity 200ms ease, visibility 0s 0s;
 }
 
 .pc-card {
