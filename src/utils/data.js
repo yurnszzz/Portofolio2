@@ -225,7 +225,7 @@ export const PROJECTS = [
     category: "AI & Automation",
     description: "Engineered a Retrieval-Augmented Generation (RAG) agent using IBM Granite and LangChain to automate organizational policy lookup, compliance onboarding, and access governance.",
     tags: ["IBM Granite", "LangChain", "RAG", "Access Control", "AI Governance"],
-    coverImage: "/assets/projects/ai-onboarding.jpg",
+    coverImage: "/assets/projects/ai-onboarding.png",
     url: "https://github.com/yurnszzz/AI-Powered-Onboarding-Buddy-System"
   },
   {
@@ -236,7 +236,7 @@ export const PROJECTS = [
     category: "Data Analytics",
     description: "Performed exploratory data analysis and cleansing on clinical datasets, discovering an 18.7% data anomaly where missing entries were disguised as zero-coded values.",
     tags: ["Python", "Data Cleansing", "Data Integrity Audit", "Scikit-Learn", "LLM Reasoning"],
-    coverImage: "/assets/projects/clinical-ml.jpg",
+    coverImage: "/assets/projects/clinical-ml.png",
     url: "https://github.com/yurnszzz/heart-disease-prediction"
   },
   {
@@ -247,7 +247,7 @@ export const PROJECTS = [
     category: "AI & Business Analytics",
     description: "Langflow & Gemini AI agent built to analyze customer review sentiments and automatically generate actionable business recommendations.",
     tags: ["Langflow", "Gemini AI", "Sentiment Analysis", "Actionable Insights", "AI Agent"],
-    coverImage: "/assets/projects/langflow-sentiment-ai.jpg",
+    coverImage: "/assets/projects/langflow-sentiment-ai.png",
     url: "https://github.com/yurnszzz/AI-Powered-Laptop-Review-Sentiment-and-Actionable-Insight-Generator"
   },
   {
@@ -258,7 +258,7 @@ export const PROJECTS = [
     category: "Full-Stack Web & Community Systems",
     description: "Interactive digital worship platform by LDF UPNVJ featuring fair verse distribution for Quran recitation, Madani Mushaf reader, Hadith Arbain, and Al-Ma'tsurat daily dhikr.",
     tags: ["React", "Digital Worship", "Madani Mushaf", "Hadith Arbain", "Al-Ma'tsurat"],
-    coverImage: "/assets/projects/ngabers-al-quran.jpg",
+    coverImage: "/assets/projects/ngabers-al-quran.png",
     liveUrl: "https://ngabersalquran.netlify.app/",
     url: "https://github.com/yurnszzz/ngabers-al-quran"
   },
@@ -270,7 +270,7 @@ export const PROJECTS = [
     category: "Machine Learning & Recommender",
     description: "Machine learning recommendation system using Content-Based Filtering to suggest perfumes based on attribute similarity and olfactory profiles.",
     tags: ["Python", "Content-Based Filtering", "Streamlit", "Recommender Systems", "Machine Learning"],
-    coverImage: "/assets/projects/fragrance-matchmaker.jpg",
+    coverImage: "/assets/projects/fragrance-matchmaker.png",
     liveUrl: "https://fragrance-matchmaker.streamlit.app/",
     url: "https://github.com/Torikh42/final_project_DSBeginner"
   }
@@ -284,7 +284,7 @@ export const PUBLICATIONS = [
     year: "2025",
     venue: "Jurnal Sistem Informasi dan Aplikasi (JSIA UPNVJ)",
     type: "Peer-Reviewed Journal",
-    coverImage: "/assets/publications/pub-jsia.jpg",
+    coverImage: "/assets/publications/pub-jsia.png",
     url: "https://doi.org/10.52958/jsia.v3i2.13257"
   },
   {
@@ -304,7 +304,7 @@ export const PUBLICATIONS = [
     year: "2025",
     venue: "J-SIMTEK: Jurnal Sistem Informasi, Manajemen dan Teknologi Informasi, 3(2), 136-159",
     type: "Peer-Reviewed Journal",
-    coverImage: "/assets/publications/pub-jsimtek.jpg",
+    coverImage: "/assets/publications/pub-jsimtek.png",
     url: "https://doi.org/10.33020/jsimtek.v3i2.879"
   },
   {
@@ -314,7 +314,7 @@ export const PUBLICATIONS = [
     year: "2025",
     venue: "KOHESI: Jurnal Multidisiplin Saintek, 9(4)",
     type: "Peer-Reviewed Journal",
-    coverImage: "/assets/publications/pub-kohesi.jpg",
+    coverImage: "/assets/publications/pub-kohesi.png",
     url: "https://cibangsa.com/index.php/kohesi/article/view/4749"
   }
 ];
