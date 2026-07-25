@@ -260,9 +260,7 @@ body {
   pointer-events: none;
 }
 
-.hero-lanyard-overlay canvas {
-  pointer-events: auto;
-}
+
 
 /* ═══════════════════════════════════════════════════════
    Section 2: About Me

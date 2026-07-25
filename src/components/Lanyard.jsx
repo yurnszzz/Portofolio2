@@ -134,11 +134,13 @@ export default function Lanyard({
   // the browser keeps delivering pointermove/up to the canvas even if the CSS
   // value flips back to 'none' while the cursor crosses to the left.
   useEffect(() => {
-    const getCanvas = () => wrapperRef.current?.querySelector('canvas');
+    // R3F wraps <canvas> in an intermediate <div style="width:100%;height:100%">
+    // that also needs its pointer-events toggled — targeting the canvas alone is not enough.
+    const getR3FDiv = () => wrapperRef.current?.querySelector('div');
     const handleMouseMove = (e) => {
-      const canvas = getCanvas();
-      if (!canvas) return;
-      canvas.style.pointerEvents = e.clientX > window.innerWidth / 2 ? 'auto' : 'none';
+      const r3fDiv = getR3FDiv();
+      if (!r3fDiv) return;
+      r3fDiv.style.pointerEvents = e.clientX > window.innerWidth / 2 ? 'auto' : 'none';
     };
     document.addEventListener('mousemove', handleMouseMove);
     return () => document.removeEventListener('mousemove', handleMouseMove);

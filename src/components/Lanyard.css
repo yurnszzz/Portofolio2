@@ -11,7 +11,14 @@
   pointer-events: none; /* wrapper itself must not intercept clicks */
 }
 
+/* R3F Canvas renders an intermediate <div> wrapper around the <canvas>.
+   Both must be pointer-events:none by default so they don't block hero button. */
+.lanyard-wrapper > div {
+  pointer-events: none;
+}
+
 /* Ensure canvas fills the wrapper */
 .lanyard-wrapper canvas {
   display: block;
+  pointer-events: none;
 }
