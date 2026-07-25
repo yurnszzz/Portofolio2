@@ -440,12 +440,26 @@ export default function FloatingLines({
       renderer.render(scene, camera);
       raf = requestAnimationFrame(renderLoop);
     };
+
+    // Pause GPU render when tab is hidden, resume when visible again.
+    // Zero visual change when tab is active.
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (active && raf === 0) {
+        renderLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     renderLoop();
 
     return () => {
       active = false;
 
       cancelAnimationFrame(raf);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
 
       if (ro) ro.disconnect();
 

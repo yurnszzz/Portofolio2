@@ -708,6 +708,10 @@ body {
   padding: 5rem 2rem 4rem;
   max-width: 1240px;
   margin: 0 auto;
+  /* Defer layout/paint/compositing while section is off-screen.
+     Browser auto-renders when scrolled into view — zero visual change. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }
 
 .section-layout-grid {

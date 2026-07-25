@@ -120,11 +120,26 @@ export default function Lanyard({
 }) {
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
   const wrapperRef = useRef(null);
+  // Pause Rapier physics when hero is scrolled out of view.
+  // Physics resumes from exact last position (no 'lompatan') — paused prop
+  // freezes the simulation without touching R3F's render loop or clock.
+  const [heroVisible, setHeroVisible] = useState(true);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0 }
+    );
+    obs.observe(hero);
+    return () => obs.disconnect();
   }, []);
 
   // Enable canvas pointer-events only when cursor is in the right half of the
@@ -162,7 +177,7 @@ export default function Lanyard({
         }}
       >
         <ambientLight intensity={Math.PI} />
-        <Physics gravity={gravity} timeStep={1 / 60}>
+        <Physics gravity={gravity} timeStep={1 / 60} paused={!heroVisible}>
           <Band
             frontImage={frontImage}
             backImage={backImage}
