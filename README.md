@@ -16,7 +16,7 @@
 
 <!-- Dynamic Typing SVG -->
 <a href="https://github.com/yurnszzz/Portofolio">
-  <img src="https://readme-typing-svg.demolab.com?font=Geist&weight=500&size=20&duration=2800&pause=1200&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=620&height=75&lines=IT+Audit+%26+Governance+Specialist+%F0%9F%9B%A1%EF%B8%8F;Data+Science+%26+Machine+Learning+Explorer+%F0%9F%93%88;Building+Interactive+3D+Web+Experiences+%F0%9F%8C%8C" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Geist&weight=500&size=20&duration=2800&pause=1200&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=620&height=100&lines=IT+Audit+%26+Governance+Specialist+%F0%9F%9B%A1%EF%B8%8F;Data+Science+%26+Machine+Learning+Explorer+%F0%9F%93%88;Building+Interactive+3D+Web+Experiences+%F0%9F%8C%8C" alt="Typing SVG" />
 </a>
 
 </div>
