@@ -41,7 +41,7 @@ export default function CvPreviewModal({ isOpen, onClose }) {
           {/* Embedded PDF Viewer Container */}
           <div className="cv-iframe-container">
             <iframe
-              src="https://drive.google.com/file/d/1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF/preview"
+              src="https://drive.google.com/file/d/1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S/preview"
               title="Hasan Shofiyyur Rahman CV Preview"
               className="cv-pdf-iframe"
               allow="autoplay"
@@ -51,7 +51,7 @@ export default function CvPreviewModal({ isOpen, onClose }) {
           {/* Action Buttons Grid */}
           <div className="modal-footer-action-grid">
             <a
-              href="https://drive.google.com/uc?export=download&id=1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF"
+              href="https://drive.google.com/uc?export=download&id=1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S"
               target="_blank"
               rel="noopener noreferrer"
               className="modal-action-btn primary-btn"
@@ -60,7 +60,7 @@ export default function CvPreviewModal({ isOpen, onClose }) {
               <span>Download Formal PDF</span>
             </a>
             <a
-              href="https://drive.google.com/file/d/1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF/view"
+              href="https://drive.google.com/file/d/1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S/view"
               target="_blank"
               rel="noopener noreferrer"
               className="modal-action-btn glass-btn"

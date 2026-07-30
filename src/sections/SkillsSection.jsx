@@ -38,7 +38,7 @@ export default function SkillsSection() {
         </div>
 
         <a
-          href="https://drive.google.com/uc?export=download&id=1r1S755J6Nvz-kw8ieiHQsgHB1n-gJiUF"
+          href="https://drive.google.com/uc?export=download&id=1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S"
           target="_blank"
           rel="noopener noreferrer"
           className="skills-cv-btn glass-btn"
