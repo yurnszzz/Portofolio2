@@ -125,6 +125,13 @@ export default function Lanyard({
   // freezes the simulation without touching R3F's render loop or clock.
   const [heroVisible, setHeroVisible] = useState(true);
 
+  // Preload custom images at wrapper level — hide entire canvas via CSS opacity
+  // until both images are ready. This prevents ANY flash of the library template
+  // because CSS opacity:0 stops pixel painting before the GPU compositing stage.
+  const frontLoaded = useLoadedImage(frontImage);
+  const backLoaded = useLoadedImage(backImage);
+  const imagesReady = (!frontImage || frontLoaded) && (!backImage || backLoaded);
+
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', handleResize);
@@ -165,7 +172,11 @@ export default function Lanyard({
   if (isMobile) return null;
 
   return (
-    <div className="lanyard-wrapper" ref={wrapperRef}>
+    <div
+      className="lanyard-wrapper"
+      ref={wrapperRef}
+      style={{ opacity: imagesReady ? 1 : 0 }}
+    >
       <Canvas
         camera={{ position: position, fov: fov }}
         dpr={[1, 2]}
@@ -181,6 +192,8 @@ export default function Lanyard({
           <Band
             frontImage={frontImage}
             backImage={backImage}
+            frontLoadedImg={frontLoaded}
+            backLoadedImg={backLoaded}
             imageFit={imageFit}
             lanyardWidth={lanyardWidth}
           />
@@ -219,6 +232,8 @@ function Band({
   minSpeed = 0,
   frontImage = null,
   backImage = null,
+  frontLoadedImg = null,
+  backLoadedImg = null,
   imageFit = 'cover',
   lanyardWidth = 1
 }) {
@@ -238,9 +253,9 @@ function Band({
   // Dynamic strap texture with repeating name
   const strapTexture = useMemo(() => createStrapTexture(), []);
 
-  // Load front/back images (supports SVG via browser rasterization)
-  const frontImg = useLoadedImage(frontImage);
-  const backImg = useLoadedImage(backImage);
+  // Use pre-loaded images from parent (no duplicate loading)
+  const frontImg = frontLoadedImg;
+  const backImg = backLoadedImg;
 
   const cardMap = useMemo(() => {
     const baseMap = materials.base.map;
