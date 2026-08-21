@@ -172,11 +172,8 @@ export default function Lanyard({
   if (isMobile) return null;
 
   return (
-    <div
-      className="lanyard-wrapper"
-      ref={wrapperRef}
-      style={{ opacity: imagesReady ? 1 : 0 }}
-    >
+    <div className="lanyard-wrapper" ref={wrapperRef}>
+      {imagesReady && (
       <Canvas
         camera={{ position: position, fov: fov }}
         dpr={[1, 2]}
@@ -205,6 +202,7 @@ export default function Lanyard({
           <Lightformer intensity={10} color="white" position={[-10, 0, 14]} rotation={[0, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
         </Environment>
       </Canvas>
+      )}
     </div>
   );
 }
