@@ -1,74 +1,70 @@
-import React, { useEffect } from 'react';
-import './CvPreviewModal.css';
+import { useEffect } from 'react';
+import { FiX, FiDownload, FiExternalLink } from 'react-icons/fi';
+import { PERSONAL_DATA } from '../utils/data';
 
 export default function CvPreviewModal({ isOpen, onClose }) {
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    if (!isOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="cv-modal-content glass-frame" onClick={(e) => e.stopPropagation()}>
-        {/* Top Window Bar */}
-        <div className="modal-header-bar">
-          <div className="modal-window-dots">
-            <span className="dot dot-red" onClick={onClose} title="Close" />
-            <span className="dot dot-yellow" />
-            <span className="dot dot-green" />
+    <div className="modal-scrim" role="dialog" aria-modal="true" aria-label="Curriculum Vitae Preview" onClick={onClose}>
+      <div className="modal-panel is-wide" onClick={(e) => e.stopPropagation()}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1rem' }}>
+          <div>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--accent)' }}>
+              Curriculum Vitae
+            </span>
+            <h2 style={{ margin: '0.2rem 0 0', fontSize: '1.35rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
+              {PERSONAL_DATA.name}
+            </h2>
+            <p style={{ margin: '0.2rem 0 0', fontSize: '0.86rem', color: 'var(--muted)' }}>
+              {PERSONAL_DATA.subRole}
+            </p>
           </div>
-          <span className="modal-category-badge">// CURRICULUM VITAE PREVIEW</span>
-          <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">✕</button>
+          <button type="button" className="modal-close" onClick={onClose} aria-label="Close CV preview">
+            <FiX size={17} />
+          </button>
         </div>
 
-        <div className="cv-modal-body">
-          <div className="cv-modal-info">
-            <h3 className="cv-modal-name">Hasan Shofiyyur Rahman</h3>
-            <p className="cv-modal-subtitle">Information Systems Student @ UPNVJ | GPA: 3.91 / 4.00</p>
-          </div>
+        <iframe
+          src={PERSONAL_DATA.cvPreviewUrl}
+          title="Hasan Shofiyyur Rahman CV Preview"
+          className="cv-frame"
+          allow="autoplay"
+        />
 
-          {/* Embedded PDF Viewer Container */}
-          <div className="cv-iframe-container">
-            <iframe
-              src="https://drive.google.com/file/d/1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S/preview"
-              title="Hasan Shofiyyur Rahman CV Preview"
-              className="cv-pdf-iframe"
-              allow="autoplay"
-            />
-          </div>
-
-          {/* Action Buttons Grid */}
-          <div className="modal-footer-action-grid">
-            <a
-              href="https://drive.google.com/uc?export=download&id=1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="modal-action-btn primary-btn"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Download Formal PDF</span>
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S/view"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="modal-action-btn glass-btn"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>Open Fullscreen Tab</span>
-            </a>
-          </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.15rem' }}>
+          <a
+            href={PERSONAL_DATA.cvDownloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+          >
+            <FiDownload size={15} aria-hidden="true" />
+            <span>Download PDF</span>
+          </a>
+          <a
+            href={PERSONAL_DATA.cvViewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline"
+          >
+            <FiExternalLink size={15} aria-hidden="true" />
+            <span>Open in new tab</span>
+          </a>
         </div>
       </div>
     </div>
