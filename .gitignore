@@ -27,4 +27,5 @@ dist-ssr
 # Agent & AI instructions
 CLAUDE.md
 .agents
+.hallmark
 
