@@ -8,7 +8,7 @@
 <style>@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Onest';font-style:normal;font-display:swap;font-weight:100 900;src:url(/fonts/onest-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
 
 <meta name="description" content="Production web applications designed and built end to end—combining clean React interfaces, operational audit trails, community workflows, and fast responsive deployments." />
-<meta name="theme-color" content="#1A1818" />
+<meta name="theme-color" content="#060913" />
 <script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed');try{if(localStorage.getItem('hasan-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}</script>
 <style>
 :root{--bg:#E8E4E0;--fg:#1A1818;--fg-rgb:26,24,24;--card:#F3F0EC;--card-line:rgba(26,24,24,.08);--accent:#6B4F4F;--room:#FBFAF8;
@@ -180,8 +180,8 @@ html.rn-lock,html.rn-lock body{overflow:hidden}
 @media (min-width:1200px){
   .rn nav ul{display:flex}
   .rn__menu,.rn__panel{display:none!important}
-  .backd{position:fixed;left:max(1.5rem,env(safe-area-inset-left));bottom:max(1.5rem,calc(env(safe-area-inset-bottom) + 1rem));top:auto;z-index:60;
-    height:3rem;padding:0 1.25rem 0 1rem;border-color:transparent;
+  .backd{order:0;position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;z-index:auto;pointer-events:auto;flex:none;
+    height:2.82rem;padding:0 1.15rem 0 .95rem;border-color:transparent;
     background:var(--bd-float,rgba(26,24,24,.9));color:var(--bd-floatfg,#E8E4E0);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     box-shadow:0 12px 30px -12px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
@@ -296,6 +296,94 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
 .intro{padding-bottom:clamp(28px,4vw,44px)!important}
 .rn__in{min-width:0}
 .rn nav{min-width:0}
+
+/* ---------- v2 enhancements: daylight/galaxy palette, full-fit editorial bands & liquid-glass nav ---------- */
+:root{--bg:#F6F9FE;--fg:#0F172A;--fg-rgb:15,23,42;--card:rgba(255,255,255,.42);--card-line:rgba(15,23,42,.12);--accent:#1E3A6E;--room:#F6F9FE;--shadow:none}
+html[data-mode="dark"]{--bg:#060913;--fg:#EDF2FA;--fg-rgb:237,242,250;--card:rgba(12,20,38,.42);--card-line:rgba(148,179,224,.16);--accent:#93C5FD;--room:#060913;--shadow:none}
+html{background:#0B1222}html[data-mode="dark"]{background:#050914}
+body{background:var(--bg);color:var(--fg)}
+main.wrap{position:relative;z-index:1}
+.intro{padding-bottom:clamp(22px,3vw,36px)!important}
+.intro p,.card h2,.card .desc{overflow-wrap:break-word;min-width:0}
+
+/* Full-fit sharp architectural showcase rows (no blunt 28px rounded sticky boxes!) */
+.stack{position:relative;padding-bottom:7.5rem;border-bottom:1px solid var(--card-line)}
+.card{position:relative;top:auto;margin-bottom:0;border-radius:0;background:transparent;box-shadow:none;
+  border:0;border-top:1px solid var(--card-line);transform:none!important;will-change:auto;overflow:visible;
+  transition:background-color .35s ease}
+.card__dim{display:none!important}
+@media (hover:hover){
+  .card:hover{background:linear-gradient(90deg,rgba(var(--fg-rgb),0) 0%,rgba(var(--fg-rgb),.028) 16%,rgba(var(--fg-rgb),.028) 84%,rgba(var(--fg-rgb),0) 100%)}
+}
+.card__in{display:grid;gap:24px;padding:clamp(34px,5.5vh,64px) 0;min-height:auto}
+@media (min-width:900px){
+  .card__in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(36px,4.5vw,64px);padding:clamp(34px,4.6vh,52px) 0;min-height:auto}
+  .card.flip .card__in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .card.flip .card__info{order:2}
+}
+.card__meta{margin-bottom:16px}
+.card h2{font-size:clamp(28px,3.1vw,42px);line-height:1.06;margin-bottom:10px}
+.card .sub{margin-bottom:18px}
+.card .desc{max-width:48ch;margin-bottom:22px}
+.tags{margin-bottom:24px}
+.tags li{background:rgba(var(--fg-rgb),.03)}
+.mon__screen{border-radius:6px}
+@media (max-width:899.98px){
+  .stack{padding-bottom:4.5rem}
+  .card{top:auto;border-radius:0}
+  .card__in{padding:32px 0 36px;min-height:auto;max-height:none;gap:18px}
+  .card .desc{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+  .tags{display:flex!important}
+  .stage{order:-1;padding:6px 4% 20px}
+}
+
+/* Flush sharp-edged footer matching the full-fit showcase layout */
+.sfw{margin-top:0;z-index:2}
+.sf{--sf-bg:#0B1222;--sf-fg:#EDF2FA;--sf-rgb:237,242,250;--sf-acc:#93B4E8;border-radius:0;border-top:1px solid rgba(var(--sf-rgb),.12)}
+html[data-mode="dark"] .sf{--sf-bg:#050914;box-shadow:none}
+
+/* Desktop floating liquid-glass pill navbar + matching Back pill (mobile < 1200px unchanged!) */
+@media (min-width:1200px){
+  .rn{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:.65rem;padding:1rem 1.25rem 0;background:transparent!important;box-shadow:none!important;pointer-events:none}
+  .rn.stuck{padding-top:.7rem;background:transparent!important;box-shadow:none!important}
+  .rn__in{pointer-events:auto;width:fit-content;max-width:calc(100vw - 3rem);margin-inline:0;padding:.4rem .46rem .4rem .6rem!important;gap:.9rem;border-radius:9999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.76) 0%,rgba(238,244,252,.56) 100%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid rgba(255,255,255,.86);
+    box-shadow:0 14px 36px -14px rgba(15,23,42,.18),0 2px 6px -1px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(15,23,42,.06)}
+  .rn.stuck .rn__in{padding:.38rem .44rem .38rem .58rem!important;
+    box-shadow:0 18px 42px -14px rgba(15,23,42,.24),0 3px 8px -2px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(15,23,42,.08)}
+  html[data-mode="dark"] .rn__in{
+    background:linear-gradient(180deg,rgba(18,30,56,.74) 0%,rgba(9,15,30,.56) 100%);
+    border-color:rgba(186,214,255,.22);
+    box-shadow:0 18px 44px -14px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(0,0,0,.42)}
+  html[data-mode="dark"] .rn.stuck .rn__in{
+    background:linear-gradient(180deg,rgba(14,24,46,.82) 0%,rgba(7,12,24,.66) 100%);
+    border-color:rgba(186,214,255,.28)}
+  .rn nav ul{display:flex;gap:.2rem;align-items:center}
+  .rn nav button{padding:.48rem .88rem;border-radius:9999px;font-size:.875rem;font-weight:500;opacity:.78;text-decoration:none!important;transition:background .22s ease,opacity .2s ease,box-shadow .22s ease}
+  .rn nav button:hover{opacity:1;background:rgba(var(--fg-rgb),.06)}
+  .rn nav button[aria-current]{opacity:1;font-weight:600;background:rgba(var(--fg-rgb),.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);text-decoration:none!important}
+  html[data-mode="dark"] .rn nav button[aria-current]{background:rgba(148,197,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+  .rn__clock{padding:.46rem .9rem;font-size:.8125rem;background:rgba(var(--fg-rgb),.045);border:1px solid rgba(var(--fg-rgb),.1)}
+  @media (min-width:1200px) and (max-width:1479.98px){.rn__clock .d{display:none}}
+  html[data-mode="dark"] .rn__clock{background:rgba(255,255,255,.055);border-color:rgba(186,214,255,.14)}
+  .backd{position:fixed;left:max(1.5rem,env(safe-area-inset-left));bottom:max(1.5rem,calc(env(safe-area-inset-bottom) + 1rem));top:auto;z-index:60;
+    height:2.9rem;padding:0 1.25rem 0 1rem;
+    background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(236,243,252,.60) 100%)!important;
+    color:#0F172A!important;border:1px solid rgba(255,255,255,.88)!important;
+    -webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important;
+    box-shadow:0 14px 32px -12px rgba(15,23,42,.24),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(15,23,42,.08)!important}
+  html[data-mode="dark"] .backd{
+    background:linear-gradient(180deg,rgba(18,30,56,.78) 0%,rgba(9,15,30,.62) 100%)!important;
+    color:#EDF2FA!important;border:1px solid rgba(186,214,255,.24)!important;
+    box-shadow:0 16px 38px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.45)!important}
+  .backd:hover{transform:translateY(-2px)}
+  @media (prefers-reduced-transparency:reduce){
+    .rn__in,.backd{background:#F6F9FE!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+    html[data-mode="dark"] .rn__in,html[data-mode="dark"] .backd{background:#0B1222!important}
+  }
+}
 </style>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1,noai,noimageai" />
 <meta name="tdm-reservation" content="1" />
@@ -321,6 +409,7 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Hasan SR — Web Dev", "description": "Production web applications designed and built end to end—combining clean React interfaces, operational audit trails, community workflows, and fast responsive deployments."}</script>
 </head>
 <body>
+<script type="module" src="/vendor/sky-bg.mjs"></script>
 <div class="glow" aria-hidden="true"></div>
 <header class="rn" id="rn">
   <div class="rn__in">
@@ -348,7 +437,7 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
   <article class="card" style="--i:0" aria-labelledby="p0">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>Full-Stack Business Platform</span></p>
+        <p class="card__meta"><span class="no">01</span><i></i><span>Full-Stack Business Platform</span></p>
         <h2 id="p0">Rasa Jawara — Storefront, Admin &amp; POS Cashier</h2>
         <p class="sub">Live Production · rasajawara.netlify.app</p>
         <p class="desc">Architected an integrated business platform connecting a public souvenir storefront, inventory admin dashboard, and POS cashier module with automated receipt generation, financial logging, automated balance calculation, and role-based access restrictions to prevent stock discrepancies and unauthorized price overrides.</p>
@@ -366,7 +455,7 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
   <article class="card flip" style="--i:1" aria-labelledby="p1">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>Community Web Platform</span></p>
+        <p class="card__meta"><span class="no">02</span><i></i><span>Community Web Platform</span></p>
         <h2 id="p1">Ngabers Al-Quran — Interactive Worship Platform</h2>
         <p class="sub">LDF UPNVJ · ngabersalquran.netlify.app</p>
         <p class="desc">Built an interactive digital worship web platform featuring fair verse distribution for group Quran recitation, a Madani Mushaf reader, Hadith Arbain reference, and Al-Ma'tsurat daily dhikr.</p>
@@ -384,7 +473,7 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
   <article class="card" style="--i:2" aria-labelledby="p2">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>Productivity Web App</span></p>
+        <p class="card__meta"><span class="no">03</span><i></i><span>Productivity Web App</span></p>
         <h2 id="p2">Mutabaah Yaumiyah — Daily Worship Tracker</h2>
         <p class="sub">Live Deployment · mutabaah-yaumiyah-ashen.vercel.app</p>
         <p class="desc">A clean, distraction-free daily habit and worship tracking web application designed for consistency logging, progress reflection, and responsive mobile usage.</p>
@@ -402,7 +491,7 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
   <article class="card flip" style="--i:3" aria-labelledby="p3">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>Gamified SaaS Concept</span></p>
+        <p class="card__meta"><span class="no">04</span><i></i><span>Gamified SaaS Concept</span></p>
         <h2 id="p3">PLANTAGOCHI — Succulent Care SaaS</h2>
         <p class="sub">Physical-to-Digital Care Loop · GitHub</p>
         <p class="desc">Interactive gamified SaaS concept built for mini cactus and succulent sellers (&quot;Rawat Fisiknya, Level-Up Digitalnya&quot;), turning real plant care milestones into engaging digital progression.</p>
@@ -420,7 +509,7 @@ html[data-mode="dark"] .skel::after{background-image:linear-gradient(100deg,#231
   <article class="card" style="--i:4" aria-labelledby="p4">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>Full-Stack PHP Web App</span></p>
+        <p class="card__meta"><span class="no">05</span><i></i><span>Full-Stack PHP Web App</span></p>
         <h2 id="p4">Temu.in — Structured Web Platform</h2>
         <p class="sub">PHP &amp; Relational Database · GitHub</p>
         <p class="desc">Server-rendered PHP web platform built to streamline discovery and structured record management with relational database integration and clean navigation.</p>
@@ -469,7 +558,7 @@ if (!stack.firstElementChild) stack.innerHTML = PROJECTS.map((p, i) => `
   <article class="card${i % 2 ? ' flip' : ''}" style="--i:${i}" aria-labelledby="p${i}">
     <div class="card__in">
       <div class="card__info">
-        <p class="card__meta"><span>${esc(p.kind)}</span></p>
+        <p class="card__meta"><span class="no">06</span><i></i><span>${esc(p.kind)}</span></p>
         <h2 id="p${i}">${esc(p.title)}</h2>
         <p class="sub">${esc(p.sub)}</p>
         <p class="desc">${esc(p.desc)}</p>
@@ -563,7 +652,7 @@ function stackFx(){
     c.lastElementChild.style.opacity = (p * .28).toFixed(3);
   });
 }
-if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(stackFx); } }, { passive: true }); stackFx(); }
+/* full-fit bands: keep cards crisp without sticky scale-down or dim overlay */
 </script>
 <script>
 (() => {
@@ -700,7 +789,12 @@ if (!reduced){ addEventListener('scroll', () => { if (!ticking){ ticking = true;
   b.className = 'backd'; b.href = top.getAttribute('href'); b.setAttribute('aria-label', 'Back to the doors');
   b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to the doors</span>';
   b.addEventListener('click', e => { e.preventDefault(); top.click(); });     // same exit as the link at the top
-  bar.insertBefore(b, bar.firstChild);                                        // first thing in the sticky bar, on the left
+  const rnEl = document.getElementById('rn');
+  const placeBack = () => {
+    if (innerWidth >= 1200) rnEl.insertBefore(b, bar);      // sibling pill right beside .rn__in
+    else bar.insertBefore(b, bar.firstChild);               // mobile/tablet: inside .rn__in
+  };
+  placeBack(); addEventListener('resize', placeBack);
   top.style.visibility = 'hidden'; top.tabIndex = -1;                      // the pill in the bar takes its place, so there is one way back, always on screen
   requestAnimationFrame(() => b.classList.add('show'));
 })();

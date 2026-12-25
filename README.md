@@ -45,7 +45,8 @@ Portofolio2/
 ├── legal/
 │   └── index.html              # Privacy & credits
 ├── vendor/
-│   └── lenis.min.mjs           # Bundled Lenis smooth scroll module
+│   ├── lenis.min.mjs           # Bundled Lenis smooth scroll module
+│   └── sky-bg.mjs              # Interactive galaxy (dark) & draggable-sun sky (light) canvas
 ├── public/
 │   ├── favicon.svg
 │   ├── ability-card/assets/    # 13 WebGL shader/card textures (.webp)
