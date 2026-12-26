@@ -387,13 +387,13 @@ html[data-mode="dark"] .sf{--sf-bg:#050914;box-shadow:none}
 </style>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1,noai,noimageai" />
 <meta name="tdm-reservation" content="1" />
-<meta name="tdm-policy" content="/legal/" />
+<meta name="tdm-policy" content="/legal" />
 <meta name="author" content="Hasan Shofiyyur Rahman" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Hasan SR" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:url" content="/web-developer/" />
+<meta property="og:url" content="/publication" />
 <meta property="og:title" content="Hasan SR — Publication" />
 <meta property="og:description" content="Four distinct academic works—three peer-reviewed journal articles and one national conference proceeding—covering hospital EMR cybersecurity posture, security control auditing, and information systems modeling." />
 <meta property="og:image" content="/assets/hero-portrait.png" />
@@ -428,7 +428,7 @@ html[data-mode="dark"] .sf{--sf-bg:#050914;box-shadow:none}
 </header>
 
 <main class="wrap">
-  <div class="top"><a class="chip" href="../#works">← Back to the doors</a></div>
+  <div class="top"><a class="chip" href="/#works">← Back to the doors</a></div>
   <section class="intro">
     <h1>Publication</h1>
     <div><p>Four distinct academic works—three peer-reviewed journal articles and one national conference proceeding—covering hospital EMR cybersecurity posture, security control auditing, and information systems modeling.</p></div>
@@ -520,11 +520,11 @@ html[data-mode="dark"] .sf{--sf-bg:#050914;box-shadow:none}
       
     </div>
     <div class="sf__cols">
-      <div><h3>Work</h3><ul class="work"><li><a href="../it-audit/" data-nav="door:0">IT Audit / IT Risk</a></li><li><a href="../data-science/" data-nav="door:1">Data Science</a></li><li><a href="../publication/" data-nav="door:2">Publication</a></li><li><a href="../web-dev/" data-nav="door:3">Web Dev</a></li></ul></div>
-      <div><h3>Navigate</h3><ul><li><a href="../" data-nav="home">Home</a></li><li><a href="../#about" data-nav="about">My story</a></li><li><a href="https://drive.google.com/file/d/1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S/view" target="_blank" rel="noopener noreferrer">Resume / CV</a></li><li><button data-nav="contact">Contact</button></li></ul></div>
+      <div><h3>Work</h3><ul class="work"><li><a href="/it-audit" data-nav="door:0">IT Audit / IT Risk</a></li><li><a href="/data-science" data-nav="door:1">Data Science</a></li><li><a href="/publication" data-nav="door:2">Publication</a></li><li><a href="/web-dev" data-nav="door:3">Web Dev</a></li></ul></div>
+      <div><h3>Navigate</h3><ul><li><a href="/" data-nav="home">Home</a></li><li><a href="/#about" data-nav="about">My story</a></li><li><a href="https://drive.google.com/file/d/1eTVncW6tQ-IWYnlWYQc3KDmCjCWbAJ1S/view" target="_blank" rel="noopener noreferrer">Resume / CV</a></li><li><button data-nav="contact">Contact</button></li></ul></div>
       <div><h3>Status</h3><ul><li class="st">Available for opportunities</li><li class="st">South Tangerang, Indonesia</li><li class="st">Local time <span data-ftime>—</span></li></ul></div>
     </div>
-    <div class="sf__bot"><span>© <span data-fyear>2026</span> Hasan Shofiyyur Rahman. Adapted for Hasan SR.</span><span class="sf__legal"><a href="../legal/" target="_top">Privacy &amp; credits</a></span><button data-nav="top">Back to top ↑</button></div>
+    <div class="sf__bot"><span>© <span data-fyear>2026</span> Hasan Shofiyyur Rahman. Adapted for Hasan SR.</span><span class="sf__legal"><a href="/legal" target="_top">Privacy &amp; credits</a></span><button data-nav="top">Back to top ↑</button></div>
   </div>
 </footer>
 </div>
@@ -640,7 +640,7 @@ function stackFx(){
 (() => {
   const root = document.documentElement, EMBED = root.classList.contains('embed');
   if (!EMBED) return;
-  const back = [...document.querySelectorAll('a[href="../#works"]')];
+  const back = [...document.querySelectorAll('.top .chip, a[href="/#works"], a[href="../#works"]')];
   back.forEach(b => b.addEventListener('click', e => { e.preventDefault(); parent.postMessage({ wall: 'close' }, location.origin === 'null' ? '*' : location.origin); }));
   addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage({ wall: 'close' }, location.origin === 'null' ? '*' : location.origin); });
   addEventListener('message', e => {
@@ -785,7 +785,7 @@ function stackFx(){
 <script>
 (() => {
   const root = document.documentElement, EMBED = root.classList.contains('embed');
-  const HOME = '../#works'.replace(/#works$/, '');
+  const HOME = '/';
   const SLUGS = ["it-audit", "data-science", "publication", "web-dev"];
   const go = to => {
     if (to === 'top'){ scrollTo({ top: 0, behavior: 'smooth' }); return; }
@@ -793,7 +793,7 @@ function stackFx(){
     if (to === 'home') location.href = HOME;
     else if (to === 'about') location.href = HOME + '#about';
     else if (to === 'contact') location.href = HOME + '#contact';
-    else if (to.startsWith('door:')) location.href = HOME + '#' + SLUGS[+to.slice(5)];
+    else if (to.startsWith('door:')) location.href = '/' + SLUGS[+to.slice(5)];
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-nav]'); if (!b) return;
