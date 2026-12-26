@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="Four Architectural Doors — Interactive Rooms">
+  <defs>
+    <clipPath id="doorClip">
+      <rect x="20" y="20" width="76" height="122" rx="6"/>
+    </clipPath>
+    <linearGradient id="beam0" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#3B82F6" stop-opacity="0.36"/><stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam1" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#06B6D4" stop-opacity="0.36"/><stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam2" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.36"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+    <linearGradient id="beam3" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#10B981" stop-opacity="0.36"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient>
+    <style>
+
+      @keyframes spot0 {
+        0%, 20% { opacity: 0.92; }
+        24%, 96% { opacity: 0.14; }
+        100% { opacity: 0.92; }
+      }
+      @keyframes crack0 {
+        0%, 20% { transform: translateX(-14px); }
+        24%, 96% { transform: translateX(0px); }
+        100% { transform: translateX(-14px); }
+      }
+      .spot-0 { animation: spot0 12s ease-in-out infinite; }
+      .crack-0 { animation: crack0 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      @keyframes spot1 {
+        0%, 24% { opacity: 0.14; }
+        28%, 45% { opacity: 0.92; }
+        49%, 100% { opacity: 0.14; }
+      }
+      @keyframes crack1 {
+        0%, 24% { transform: translateX(0px); }
+        29%, 45% { transform: translateX(-14px); }
+        49%, 100% { transform: translateX(0px); }
+      }
+      .spot-1 { animation: spot1 12s ease-in-out infinite; }
+      .crack-1 { animation: crack1 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      @keyframes spot2 {
+        0%, 49% { opacity: 0.14; }
+        53%, 70% { opacity: 0.92; }
+        74%, 100% { opacity: 0.14; }
+      }
+      @keyframes crack2 {
+        0%, 49% { transform: translateX(0px); }
+        54%, 70% { transform: translateX(-14px); }
+        74%, 100% { transform: translateX(0px); }
+      }
+      .spot-2 { animation: spot2 12s ease-in-out infinite; }
+      .crack-2 { animation: crack2 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      @keyframes spot3 {
+        0%, 74% { opacity: 0.14; }
+        78%, 95% { opacity: 0.92; }
+        99%, 100% { opacity: 0.14; }
+      }
+      @keyframes crack3 {
+        0%, 74% { transform: translateX(0px); }
+        79%, 95% { transform: translateX(-14px); }
+        99%, 100% { transform: translateX(0px); }
+      }
+      .spot-3 { animation: spot3 12s ease-in-out infinite; }
+      .crack-3 { animation: crack3 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1199" height="309" rx="19.5" fill="#F6F9FE" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+  <text x="34" y="34" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="-0.01em">THE FOUR ARCHITECTURAL DOORS</text>
+  <text x="1166" y="34" text-anchor="end" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="0.12em">PRE-FETCHED IFRAMES  ·  CLEAN VERCEL MPA</text>
+
+    <!-- Door 01: /it-audit -->
+    <g transform="translate(34, 54)">
+      <rect x="0" y="0" width="268" height="184" rx="16" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+      <rect class="spot-0" x="0" y="0" width="268" height="184" rx="16" fill="none" stroke="#3B82F6" stroke-width="1.8"/>
+      <!-- Portal frame & animated glowing doorway -->
+      <rect x="20" y="20" width="76" height="122" rx="6" fill="#030712" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+      <!-- Threshold floor beam -->
+      <polygon class="spot-0" points="22,142 94,142 114,164 4,164" fill="url(#beam0)"/>
+      <!-- Clipped interior so sliding door leaf stays cleanly inside jamb -->
+      <g clip-path="url(#doorClip)">
+        <rect class="spot-0" x="20" y="20" width="76" height="122" fill="#3B82F6" opacity="0.48"/>
+        <g class="crack-0">
+          <rect x="22" y="22" width="72" height="118" rx="4" fill="#EDF3FC" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+          <rect x="32" y="34" width="52" height="36" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <rect x="32" y="80" width="52" height="48" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <circle cx="83" cy="84" r="3" fill="#60A5FA"/>
+        </g>
+      </g>
+      <!-- Door metadata -->
+      <text x="114" y="38" fill="#60A5FA" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.14em">DOOR 01</text>
+      <text x="114" y="64" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.02em">IT Audit &amp; Risk</text>
+      <text x="114" y="87" fill="#475569" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="500">COBIT · NIST · ITIL · BCM</text>
+      <!-- Route pill -->
+      <rect x="114" y="106" width="112" height="24" rx="12" fill="rgba(30,58,110,0.08)" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="170" y="121.5" text-anchor="middle" fill="#1E3A6E" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">/it-audit</text>
+      <!-- Works count badge -->
+      <text x="114" y="156" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em">7 WORKS</text>
+      <circle class="spot-0" cx="242" cy="152" r="4" fill="#60A5FA"/>
+    </g>
+    <!-- Door 02: /data-science -->
+    <g transform="translate(322, 54)">
+      <rect x="0" y="0" width="268" height="184" rx="16" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+      <rect class="spot-1" x="0" y="0" width="268" height="184" rx="16" fill="none" stroke="#06B6D4" stroke-width="1.8"/>
+      <!-- Portal frame & animated glowing doorway -->
+      <rect x="20" y="20" width="76" height="122" rx="6" fill="#030712" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+      <!-- Threshold floor beam -->
+      <polygon class="spot-1" points="22,142 94,142 114,164 4,164" fill="url(#beam1)"/>
+      <!-- Clipped interior so sliding door leaf stays cleanly inside jamb -->
+      <g clip-path="url(#doorClip)">
+        <rect class="spot-1" x="20" y="20" width="76" height="122" fill="#06B6D4" opacity="0.48"/>
+        <g class="crack-1">
+          <rect x="22" y="22" width="72" height="118" rx="4" fill="#EDF3FC" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+          <rect x="32" y="34" width="52" height="36" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <rect x="32" y="80" width="52" height="48" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <circle cx="83" cy="84" r="3" fill="#67E8F9"/>
+        </g>
+      </g>
+      <!-- Door metadata -->
+      <text x="114" y="38" fill="#67E8F9" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.14em">DOOR 02</text>
+      <text x="114" y="64" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.02em">Data Science</text>
+      <text x="114" y="87" fill="#475569" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="500">ML · RAG · Langflow</text>
+      <!-- Route pill -->
+      <rect x="114" y="106" width="112" height="24" rx="12" fill="rgba(30,58,110,0.08)" stroke="#06B6D4" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="170" y="121.5" text-anchor="middle" fill="#1E3A6E" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">/data-science</text>
+      <!-- Works count badge -->
+      <text x="114" y="156" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em">6 WORKS</text>
+      <circle class="spot-1" cx="242" cy="152" r="4" fill="#67E8F9"/>
+    </g>
+    <!-- Door 03: /publication -->
+    <g transform="translate(610, 54)">
+      <rect x="0" y="0" width="268" height="184" rx="16" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+      <rect class="spot-2" x="0" y="0" width="268" height="184" rx="16" fill="none" stroke="#8B5CF6" stroke-width="1.8"/>
+      <!-- Portal frame & animated glowing doorway -->
+      <rect x="20" y="20" width="76" height="122" rx="6" fill="#030712" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+      <!-- Threshold floor beam -->
+      <polygon class="spot-2" points="22,142 94,142 114,164 4,164" fill="url(#beam2)"/>
+      <!-- Clipped interior so sliding door leaf stays cleanly inside jamb -->
+      <g clip-path="url(#doorClip)">
+        <rect class="spot-2" x="20" y="20" width="76" height="122" fill="#8B5CF6" opacity="0.48"/>
+        <g class="crack-2">
+          <rect x="22" y="22" width="72" height="118" rx="4" fill="#EDF3FC" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+          <rect x="32" y="34" width="52" height="36" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <rect x="32" y="80" width="52" height="48" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <circle cx="83" cy="84" r="3" fill="#C4B5FD"/>
+        </g>
+      </g>
+      <!-- Door metadata -->
+      <text x="114" y="38" fill="#C4B5FD" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.14em">DOOR 03</text>
+      <text x="114" y="64" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.02em">Publication</text>
+      <text x="114" y="87" fill="#475569" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="500">JSIA · SEINASI · JSIMTEK</text>
+      <!-- Route pill -->
+      <rect x="114" y="106" width="112" height="24" rx="12" fill="rgba(30,58,110,0.08)" stroke="#8B5CF6" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="170" y="121.5" text-anchor="middle" fill="#1E3A6E" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">/publication</text>
+      <!-- Works count badge -->
+      <text x="114" y="156" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em">4 WORKS</text>
+      <circle class="spot-2" cx="242" cy="152" r="4" fill="#C4B5FD"/>
+    </g>
+    <!-- Door 04: /web-dev -->
+    <g transform="translate(898, 54)">
+      <rect x="0" y="0" width="268" height="184" rx="16" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+      <rect class="spot-3" x="0" y="0" width="268" height="184" rx="16" fill="none" stroke="#10B981" stroke-width="1.8"/>
+      <!-- Portal frame & animated glowing doorway -->
+      <rect x="20" y="20" width="76" height="122" rx="6" fill="#030712" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+      <!-- Threshold floor beam -->
+      <polygon class="spot-3" points="22,142 94,142 114,164 4,164" fill="url(#beam3)"/>
+      <!-- Clipped interior so sliding door leaf stays cleanly inside jamb -->
+      <g clip-path="url(#doorClip)">
+        <rect class="spot-3" x="20" y="20" width="76" height="122" fill="#10B981" opacity="0.48"/>
+        <g class="crack-3">
+          <rect x="22" y="22" width="72" height="118" rx="4" fill="#EDF3FC" stroke="rgba(15,23,42,0.14)" stroke-width="1"/>
+          <rect x="32" y="34" width="52" height="36" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <rect x="32" y="80" width="52" height="48" rx="3" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+          <circle cx="83" cy="84" r="3" fill="#6EE7B7"/>
+        </g>
+      </g>
+      <!-- Door metadata -->
+      <text x="114" y="38" fill="#6EE7B7" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.14em">DOOR 04</text>
+      <text x="114" y="64" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.02em">Web Dev</text>
+      <text x="114" y="87" fill="#475569" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="500">Full-Stack · Interactive UI</text>
+      <!-- Route pill -->
+      <rect x="114" y="106" width="112" height="24" rx="12" fill="rgba(30,58,110,0.08)" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="170" y="121.5" text-anchor="middle" fill="#1E3A6E" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600">/web-dev</text>
+      <!-- Works count badge -->
+      <text x="114" y="156" fill="#475569" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em">5 WORKS</text>
+      <circle class="spot-3" cx="242" cy="152" r="4" fill="#6EE7B7"/>
+    </g>
+    <rect x="34" y="256" width="268" height="34" rx="17" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+    <circle cx="54" cy="273" r="4" fill="#38BDF8"/>
+    <text x="68" y="277" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600">Verlet Pull-Cord &amp; Sky Canvas</text>    <rect x="322" y="256" width="268" height="34" rx="17" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+    <circle cx="342" cy="273" r="4" fill="#F59E0B"/>
+    <text x="356" y="277" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600">Three.js 3D Ability Card</text>    <rect x="610" y="256" width="268" height="34" rx="17" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+    <circle cx="630" cy="273" r="4" fill="#818CF8"/>
+    <text x="644" y="277" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600">Sticky Card-Stacking Deck</text>    <rect x="898" y="256" width="268" height="34" rx="17" fill="#FFFFFF" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+    <circle cx="918" cy="273" r="4" fill="#34D399"/>
+    <text x="932" y="277" fill="#0F172A" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600">Liquid-Reveal Navy Portrait</text>
+</svg>

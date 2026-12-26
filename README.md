@@ -1,43 +1,86 @@
-# Hasan SR — Interactive Portfolio (`Portofolio2`)
+<div align="center">
 
-Personal interactive portfolio website of **Hasan Shofiyyur Rahman** — Information Systems student at UPN Veteran Jakarta focusing on **IT Audit & Technology Risk**, **Exploratory Data Science**, **Academic Publications**, and **Web Development**.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/readme-hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/readme-hero-light.svg">
+  <img alt="Hasan SR — Interactive Portfolio Hero" src="./docs/readme-hero-dark.svg" width="100%">
+</picture>
 
-- **Repository**: [github.com/yurnszzz/Portofolio2](https://github.com/yurnszzz/Portofolio2)
-- **Tab Title**: `Hasan SR`
+<br/>
 
-## Highlights
+[![Live Site](https://img.shields.io/badge/LIVE_PORTFOLIO-VERCEL-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/yurnszzz/Portofolio2)
+[![Vite](https://img.shields.io/badge/VITE-8.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Three.js](https://img.shields.io/badge/THREE.JS-0.172-111827?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![Oxlint](https://img.shields.io/badge/OXLINT-0_ERRORS-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://oxc.rs/)
+[![Architecture](https://img.shields.io/badge/VANILLA_MPA-60FPS-1E3A6E?style=for-the-badge)](#project-architecture)
 
-- **Hero & Editorial Stage** — 3D desk-stand Flip Calendar, Verlet-physics Pull-Cord theme toggle (Light / Charcoal Dark), and B&W-to-color liquid hover portrait reveal.
-- **3D WebGL Ability Card (`/ability-card/`)** — Interactive Three.js holographic card with extruded gold frame, depth portal, bloom post-processing, free drag-rotation, and double-click flip (`F` key shortcut).
-- **4 Architectural Doors** — Walk-through transition into 3D interactive monitor showcases:
-  - `/it-audit/` — IT Audit & IT Risk (7 works)
-  - `/data-science/` — Exploratory Data Science (6 works)
-  - `/publication/` — Academic Publications (4 works, keeping JSIA UPNVJ and SEINASI-KESI 2025 distinct)
-  - `/web-dev/` — Web Development (5 works)
-- **My Story Clock-Tunnel & Contact Flow** — 8-chapter scroll-driven timeline with rolling year odometer and a 5-step interactive project/opportunity inquiry modal.
+<p>
+  <strong>Information Systems student at UPN Veteran Jakarta (GPA 3.93 / 4.00)</strong><br/>
+  Focused on <b>IT Audit &amp; Technology Risk</b> · <b>Exploratory Data Science</b> · <b>Academic Publications</b> · <b>Web Development</b>
+</p>
 
-## Tech Stack
+[The Four Doors](#the-four-architectural-doors) ·
+[Interactive Systems](#interactive-systems--motion-engineering) ·
+[Architecture](#project-architecture) ·
+[Quick Start](#quick-start) ·
+[Connect](#connect)
 
-| Category | Technology | Purpose |
+</div>
+
+---
+
+## Overview
+
+**`Hasan SR` (`Portofolio2`)** is a zero-framework Multi-Page Application (MPA) engineered for tactile 60fps interactions, physical motion feel, and instant page transitions. Instead of shipping a heavy SPA bundle, each room is its own lightweight HTML entry point pre-fetched smoothly inside an interactive walk-through doorway stage—backed by clean Vercel MPA rewrites.
+
+---
+
+## The Four Architectural Doors
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/readme-doors-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/readme-doors-light.svg">
+  <img alt="The Four Architectural Doors — Interactive Rooms" src="./docs/readme-doors-dark.svg" width="100%">
+</picture>
+</div>
+
+<br/>
+
+| Door | Route | Works | Domain Focus &amp; Highlighted Deliverables |
+| :---: | :--- | :---: | :--- |
+| **01** | `/it-audit` | **7** | **IT Audit &amp; IT Risk** — ITGC, EUC &amp; BCM internship (Telkom Indonesia), ITIL 4 SLA/OLA/UC (LeADS UPNVJ), NIST CSF 2.0, COBIT 2019, OCTAVE Allegro, Indeks KAMI 4.1, and WebQual 4.0 |
+| **02** | `/data-science` | **6** | **Exploratory Data Science** — Data cleansing, regression &amp; classification rigor (Random Forest, KNN, clinical ML), RAG onboarding agent, and Langflow + Gemini sentiment pipelines |
+| **03** | `/publication` | **4** | **Academic Publications** — Peer-reviewed articles across **JSIA UPNVJ**, **SEINASI-KESI 2025** *(distinct paper)*, **JSIMTEK**, and **Kohesi** |
+| **04** | `/web-dev` | **5** | **Web Development** — Full-stack &amp; interactive web builds (*Mutabaah Yaumiyah*, *Rasa Jawara*, *Ngabers Al-Qur'an*, *Temu.in*, *Plantagochi*) |
+
+---
+
+## Interactive Systems & Motion Engineering
+
+| System | Implementation | Experience |
 | :--- | :--- | :--- |
-| **Architecture** | HTML5, CSS3, Vanilla ES Modules (MPA) | Multi-page static site with custom transitions |
-| **Bundler** | Vite 8 | Dev server, route middleware, and production build |
-| **3D & WebGL** | Three.js `0.172` | Interactive 3D Ability Card & post-processing |
-| **Smooth Scroll** | Lenis (`vendor/lenis.min.mjs`) | Smooth scroll experience on the home stage |
-| **Linting** | Oxlint | Fast static code checks |
-| **Deployment** | Vercel | Clean route rewrites via `vercel.json` |
+| **Interactive Sky &amp; Galaxy Canvas** | `vendor/sky-bg.mjs` | Deep-galaxy twinkling starfield, crescent ringed planet, hover constellations &amp; click meteors in **Dark Mode**; daylight sky with a **click-and-hold draggable sun**, golden warmth shift, clouds &amp; soaring birds in **Light Mode** |
+| **Verlet Pull-Cord Theme Toggle** | `index.html` | Physics-simulated hanging pull-cord on the top-right edge that swings naturally and flips between daylight &amp; galaxy themes (synced live into embedded door iframes) |
+| **Liquid-Reveal Editorial Portrait** | HTML5 Canvas | Crisp monochrome hero portrait that blooms into rich tailored **Oxford Navy** on hover using shared-alpha `liquidReveal` masking |
+| **3D WebGL Holographic Ability Card** | `/ability-card` (`Three.js 0.172`) | Extruded metallic frame, depth portal, bloom post-processing, free drag-rotation, and double-click flip (`F` key fullscreen) |
+| **Spring-Hinged Door Walk-Through** | `index.html` | Hover cracks doors open on damped springs; click zooms smoothly through the doorway into pre-fetched room iframes with zero page flash |
+| **Sticky Card-Stacking Deck** | `stackFx()` + `position: sticky` | Inside every door room, opaque elevated project cards pin in stair-step order while scaling down and dimming subtly as the next card glides overhead |
+| **Liquid-Glass Pill Navbar &amp; Story** | Desktop `>= 1200px` + `Lenis` | Floating frosted pill navbar with live `Asia/Jakarta` clock, 8-chapter Clock-Tunnel story timeline, and a 5-step interactive inquiry modal |
 
-## Project Structure
+---
+
+## Project Architecture
 
 ```text
 Portofolio2/
-├── index.html                  # Home stage (loader, pull cord, hero, doors, story, contact)
+├── index.html                  # Home stage (loader, pull cord, sky, hero, doors, story, contact)
 ├── ability-card/
-│   └── index.html              # Three.js WebGL 3D Ability Card
+│   └── index.html              # Three.js WebGL 3D Holographic Ability Card
 ├── it-audit/
-│   └── index.html              # IT Audit / IT Risk showcase (7 works)
+│   └── index.html              # IT Audit / IT Risk showcase (7 works, sticky stacking deck)
 ├── data-science/
-│   └── index.html              # Data Science showcase (6 works)
+│   └── index.html              # Exploratory Data Science showcase (6 works)
 ├── publication/
 │   └── index.html              # Academic Publications showcase (4 works)
 ├── web-dev/
@@ -47,6 +90,11 @@ Portofolio2/
 ├── vendor/
 │   ├── lenis.min.mjs           # Bundled Lenis smooth scroll module
 │   └── sky-bg.mjs              # Interactive galaxy (dark) & draggable-sun sky (light) canvas
+├── docs/
+│   ├── readme-hero-dark.svg    # Animated galaxy hero SVG (GitHub dark mode)
+│   ├── readme-hero-light.svg   # Animated daylight hero SVG (GitHub light mode)
+│   ├── readme-doors-dark.svg   # Animated 4-door showcase SVG (GitHub dark mode)
+│   └── readme-doors-light.svg  # Animated 4-door showcase SVG (GitHub light mode)
 ├── public/
 │   ├── favicon.svg
 │   ├── ability-card/assets/    # 13 WebGL shader/card textures (.webp)
@@ -56,13 +104,15 @@ Portofolio2/
 │       ├── hero-portrait.png   # Social preview portrait (og:image)
 │       ├── projects/           # 18 project showcase images
 │       └── publications/       # 4 publication cover images
-├── vite.config.js              # Vite MPA configuration & route middleware
-├── vercel.json                 # Vercel rewrite rules (/home, /work, /my-story)
+├── vite.config.js              # Vite MPA configuration & local route middleware
+├── vercel.json                 # Clean root-absolute MPA rewrites (cleanUrls, trailingSlash: false)
 ├── .oxlintrc.json              # Oxlint configuration
-└── package.json                # Scripts & lean dependencies
+└── package.json                # Scripts & lean dependencies (three, vite, oxlint)
 ```
 
-## Getting Started
+---
+
+## Quick Start
 
 ```bash
 # 1. Clone the repository
@@ -72,23 +122,33 @@ cd Portofolio2
 # 2. Install dependencies
 npm install
 
-# 3. Start development server
+# 3. Start local dev server (supports /home, /work, /my-story & all 6 subpages)
 npm run dev
 
-# 4. Run linter
+# 4. Run static checks
 npm run lint
 
-# 5. Build for production
+# 5. Build for production into dist/
 npm run build
 
-# 6. Preview production build
+# 6. Preview production build locally
 npm run preview
 ```
 
-## Contact & Connect
+---
 
-- **Email**: [hasanshofiyyur@gmail.com](mailto:hasanshofiyyur@gmail.com)
-- **LinkedIn**: [Hasan Shofiyyur Rahman](https://www.linkedin.com/in/hasan-shofiyyur-rahman-b03340320/)
-- **GitHub**: [@yurnszzz](https://github.com/yurnszzz)
-- **Google Scholar**: [Hasan Shofiyyur Rahman](https://scholar.google.com/citations?user=eWdyj7kAAAAJ&hl=id)
-- **Kaggle**: [@hasansr](https://www.kaggle.com/hasansr)
+## Connect
+
+<div align="center">
+
+[![Email](https://img.shields.io/badge/Email-hasanshofiyyur%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hasanshofiyyur@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Hasan%20Shofiyyur%20Rahman-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/hasan-shofiyyur-rahman-b03340320/)
+[![GitHub](https://img.shields.io/badge/GitHub-%40yurnszzz-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/yurnszzz)
+[![Google Scholar](https://img.shields.io/badge/Google%20Scholar-Hasan%20SR-4285F4?style=flat-square&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=eWdyj7kAAAAJ&hl=id)
+[![Kaggle](https://img.shields.io/badge/Kaggle-%40hasansr-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/hasansr)
+
+<br/>
+
+<sub>Crafted with precision by <strong>Hasan Shofiyyur Rahman</strong> · South Tangerang, Indonesia</sub>
+
+</div>
