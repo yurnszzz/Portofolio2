@@ -8,7 +8,7 @@
 
 <br/>
 
-[![Live Site](https://img.shields.io/badge/LIVE_PORTFOLIO-VERCEL-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](https://github.com/yurnszzz/Portofolio2)
+[![Live Site](https://img.shields.io/badge/LIVE_PORTFOLIO-PORTOFOLIO--HASANSR.DEV-0F172A?style=for-the-badge&logo=githubpages&logoColor=white)](https://portofolio-hasansr.dev/)
 [![Vite](https://img.shields.io/badge/VITE-8.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Three.js](https://img.shields.io/badge/THREE.JS-0.172-111827?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![Oxlint](https://img.shields.io/badge/OXLINT-0_ERRORS-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://oxc.rs/)
@@ -31,7 +31,7 @@
 
 ## Overview
 
-**`Hasan SR` (`Portofolio2`)** is a zero-framework Multi-Page Application (MPA) engineered for tactile 60fps interactions, physical motion feel, and instant page transitions. Instead of shipping a heavy SPA bundle, each room is its own lightweight HTML entry point pre-fetched smoothly inside an interactive walk-through doorway stage—backed by clean Vercel MPA rewrites.
+**`Hasan SR` (`Portofolio2`)** is a zero-framework Multi-Page Application (MPA) engineered for tactile 60fps interactions, physical motion feel, and instant page transitions. Served directly from the repository root on **GitHub Pages** (`https://portofolio-hasansr.dev/`) and compatible with **Vercel** MPA builds, each room is its own lightweight HTML entry point pre-fetched smoothly inside an interactive walk-through doorway stage.
 
 ---
 
@@ -66,7 +66,7 @@
 | **3D WebGL Holographic Ability Card** | `/ability-card` (`Three.js 0.172`) | Extruded metallic frame, depth portal, bloom post-processing, free drag-rotation, and double-click flip (`F` key fullscreen) |
 | **Spring-Hinged Door Walk-Through** | `index.html` | Hover cracks doors open on damped springs; click zooms smoothly through the doorway into pre-fetched room iframes with zero page flash |
 | **Sticky Card-Stacking Deck** | `stackFx()` + `position: sticky` | Inside every door room, opaque elevated project cards pin in stair-step order while scaling down and dimming subtly as the next card glides overhead |
-| **Liquid-Glass Pill Navbar &amp; Story** | Desktop `>= 1200px` + `Lenis` | Floating frosted pill navbar with live `Asia/Jakarta` clock, 8-chapter Clock-Tunnel story timeline, and a 5-step interactive inquiry modal |
+| **Liquid-Glass Pill Navbar &amp; Story** | Desktop `>= 1200px` + `Lenis` | Floating frosted pill navbar with live `Asia/Jakarta` clock, 12-chapter chronological Clock-Tunnel story timeline (`2026` → `2023`), and a 5-step interactive inquiry modal |
 
 ---
 
@@ -74,9 +74,14 @@
 
 ```text
 Portofolio2/
-├── index.html                  # Home stage (loader, pull cord, sky, hero, doors, story, contact)
+├── index.html                  # Home stage (loader, pull cord, sky, hero, doors, 12-ch story, contact)
+├── 404.html                    # Branded GitHub Pages fallback & case-insensitive route redirect
+├── CNAME                       # Custom domain (portofolio-hasansr.dev)
+├── .nojekyll                   # Bypass Jekyll so static assets serve directly
+├── home/ work/ my-story/       # Static refresh-safe entry points for clean section URLs
 ├── ability-card/
-│   └── index.html              # Three.js WebGL 3D Holographic Ability Card
+│   ├── index.html              # Three.js WebGL 3D Holographic Ability Card shell
+│   └── assets/                 # 13 WebGL shader/card textures (.webp)
 ├── it-audit/
 │   └── index.html              # IT Audit / IT Risk showcase (7 works, sticky stacking deck)
 ├── data-science/
@@ -88,24 +93,23 @@ Portofolio2/
 ├── legal/
 │   └── index.html              # Privacy & credits
 ├── vendor/
+│   ├── ability-card.min.mjs    # Pre-bundled Three.js ability card module for raw GitHub Pages
 │   ├── lenis.min.mjs           # Bundled Lenis smooth scroll module
 │   └── sky-bg.mjs              # Interactive galaxy (dark) & draggable-sun sky (light) canvas
+├── assets/
+│   ├── hero-portrait.png       # Social preview portrait (og:image)
+│   ├── projects/               # 18 project showcase images
+│   └── publications/           # 4 publication cover images
+├── card/                       # 6 fallback card textures (.webp)
+├── fonts/                      # Onest & EB Garamond web fonts (.woff2)
+├── favicon.svg                 # Site favicon
 ├── docs/
 │   ├── readme-hero-dark.svg    # Animated galaxy hero SVG (GitHub dark mode)
 │   ├── readme-hero-light.svg   # Animated daylight hero SVG (GitHub light mode)
 │   ├── readme-doors-dark.svg   # Animated 4-door showcase SVG (GitHub dark mode)
 │   └── readme-doors-light.svg  # Animated 4-door showcase SVG (GitHub light mode)
-├── public/
-│   ├── favicon.svg
-│   ├── ability-card/assets/    # 13 WebGL shader/card textures (.webp)
-│   ├── card/                   # 6 fallback card textures (.webp)
-│   ├── fonts/                  # Onest & EB Garamond web fonts (.woff2)
-│   └── assets/
-│       ├── hero-portrait.png   # Social preview portrait (og:image)
-│       ├── projects/           # 18 project showcase images
-│       └── publications/       # 4 publication cover images
-├── vite.config.js              # Vite MPA configuration & local route middleware
-├── vercel.json                 # Clean root-absolute MPA rewrites (cleanUrls, trailingSlash: false)
+├── vite.config.js              # Vite MPA configuration, publicDir: false & static copy hook
+├── vercel.json                 # Explicit Vercel MPA rewrites (slash & non-slash)
 ├── .oxlintrc.json              # Oxlint configuration
 └── package.json                # Scripts & lean dependencies (three, vite, oxlint)
 ```

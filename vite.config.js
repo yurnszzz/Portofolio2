@@ -1,11 +1,26 @@
 import { defineConfig } from 'vite'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { cpSync, existsSync } from 'node:fs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const HOME_ALIASES = new Set(['/home', '/home/', '/work', '/work/', '/my-story', '/my-story/'])
 const SUBPAGES = new Set(['it-audit', 'data-science', 'publication', 'web-dev', 'legal', 'ability-card'])
+const STATIC_ENTRIES = [
+  'assets',
+  'card',
+  'fonts',
+  'vendor',
+  'ability-card/assets',
+  'favicon.svg',
+  'CNAME',
+  '.nojekyll',
+  '404.html',
+  'home',
+  'work',
+  'my-story',
+]
 
 function rewriteRoutes(req, _res, next) {
   const rawUrl = req.url || '/'
@@ -37,10 +52,21 @@ const mpaRoutePlugin = {
   configurePreviewServer(server) {
     server.middlewares.use(rewriteRoutes)
   },
+  closeBundle() {
+    const outDir = resolve(__dirname, 'dist')
+    for (const rel of STATIC_ENTRIES) {
+      const src = resolve(__dirname, rel)
+      const dest = resolve(outDir, rel)
+      if (existsSync(src)) {
+        cpSync(src, dest, { recursive: true, force: true })
+      }
+    }
+  },
 }
 
 export default defineConfig({
   appType: 'mpa',
+  publicDir: false,
   plugins: [mpaRoutePlugin],
   build: {
     rollupOptions: {
